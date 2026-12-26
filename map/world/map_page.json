@@ -2,8 +2,8 @@
 	"v": 1,
 	"credit": "(c) OpenStreetMap contributors",
 	"sheets": [
-		{"id": "campus", "name": "Campus", "whole": "Whole campus", "picture": "res://data/world/map_page.png", "box": [-690.0, -456.0, 340.0, 410.0]},
-		{"id": "downtown", "name": "Downtown", "whole": "Whole town", "picture": "res://data/world/map_page_town.png", "box": [-135.0, 40.0, 645.0, 936.0]}
+		{"id": "campus", "name": "Campus", "whole": "Whole campus", "picture": "res://data/world/map_page.png", "box": [-690.0, -456.0, 340.0, 410.0], "middle": [47.0, 27.0]},
+		{"id": "downtown", "name": "Downtown", "whole": "Whole town", "picture": "res://data/world/map_page_town.png", "box": [-135.0, 40.0, 645.0, 936.0], "middle": [200.0, 606.0]}
 	],
 	"paper": "#F4E8C8",
 	"near": 1.0,
@@ -26,12 +26,27 @@
 	"big": [
 		["Lion habitat", 82.0, -4.0, "george_h_carroll_lion_habitat"],
 		["The new stadium", -490.0, -221.0, "new_stadium"],
-		["Downtown", 60.0, 357.0, "court_street_downtown"],
+		["Downtown", 60.0, 357.0, "court_street_downtown", "campus"],
+		["Court Street", 200.0, 606.0, "court_street_downtown", "downtown"],
 		["Baseball field", -605.0, -280.0, "lane_field"],
 		["Planetarium", -308.9, -213.6, "una_planetarium_and_observatory"],
 		["Parking Deck", -182.4, -211.9, "parking_garage"],
 		["Greek Row", -497.0, 234.0, "greek_row"],
-		["Guillot University Center", -91.4, 27.0, "guillot_university_center"]
+		["GUC", -91.4, 27.0, "guillot_university_center"]
+	],
+	"halls_note": "These have their names in the closer view, visited or not, and stand in Find a place. middle: where Closer goes when the rider is on the other sheet. A fifth word in big: only on this sheet. U1, 0.12.0.",
+	"halls": [
+		"rice_hall", "rivers_hall", "olive_hall", "mattielou_hall", "hawthorne_hall", "covington_hall",
+		"lagrange_hall", "lafayette_hall", "powers_hall", "rogers_hall", "raburn_wing", "keller_hall",
+		"bibb_graves_hall", "willingham_hall", "wesleyan_hall", "stevens_hall", "harrison_hall", "coby_hall",
+		"computing_and_mathematics_building", "science_building", "communications_building", "art_building", "music_building", "norton_auditorium",
+		"george_s_lindsey_theatre", "collier_library", "guillot_university_center", "gunn_university_commons", "student_recreation_center", "towers_cafeteria",
+		"cb_s_bank_arena", "flowers_hall_annex", "kilby_school", "stone_lodge", "parking_garage",
+		"una_planetarium_and_observatory", "new_stadium", "lane_field", "smith_bell_tower", "memorial_amphitheater", "george_h_carroll_lion_habitat",
+		"harrison_plaza", "presidents_home", "bennett_infirmary", "twin_oaks_a", "twin_oaks_b", "greek_row",
+		"court_street_downtown", "mobile_plaza", "wilson_park", "shoals_theatre", "post_office", "kennedy_douglass",
+		"tombigbee_deck", "florence_lauderdale_public_library", "popes_tavern_museum", "trinity_episcopal_church", "first_united_methodist_church", "first_presbyterian_church",
+		"first_baptist_church"
 	],
 	"target": {"r": 15.0, "px": 22},
 	"areas": {

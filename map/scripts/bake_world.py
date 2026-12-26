@@ -12,7 +12,8 @@ import numpy as np
 import downtown
 import west
 from PIL import Image, ImageDraw
-from scipy import ndimage as ndi
+from scipy import ndimage as ndi, sparse
+import scipy.sparse.linalg
 from exact import Field, pack as to_bytes
 from geo import (area, cross, inside, length, line_near, rect_area, resample, seg_near, simplify, simplify_ring, trace, yaw_of, Mask, shrink, signed)
 
@@ -97,6 +98,17 @@ ONE_WAY = 5.5                                  # one side of a divided street (I
 ISLAND = 1.5                                   # radius of grass round a mapped tree in a parking lot
 WALK_CLEAR = 0.75                              # nothing solid this near the middle of a walk, except at doors
 LEVEL_DECKS = {444428091}                      # runs level into an upper floor of the garage, over Circular Road
+# Where a flight of stairs ends (0.12.0). The map draws it to the middle of the walk it meets. Here it stops at the edge, side walls and all
+STEPS_WALLED = 0.4                             # CHEEK_RISE in stairs_mesh.gd: a flight that climbs less has no side walls
+STEPS_WALL = 0.28                              # so far a side wall stands out beside the steps, cap and all (CHEEK_W + 0.02)
+STEPS_OVER = 0.08                              # and so far past their end
+STEPS_OWN = 30.0                               # degrees. A walk that leaves the end nearer to the way of the flight than this is its own approach and cuts nothing
+STEPS_LEAST = 1.2                              # what is shorter after the cut becomes a plain slope
+# the flight beside the Wesleyan walk stood with one wall on it: a new line 0.8 m to the side, and how far along it the steps begin
+STEPS_LINE = {444037191: ([(-105.66, -166.55), (-103.64, -167.7), (-109.13, -176.77)], 2.45),
+              443860271: ([(-38.6, 66.29), (-32.51, 52.84)], 2.6)}      # leaves the side of another flight: it begins past the landing there
+# a slope at a hall door that is painted as wide as the walks it joins, so that it stays clear of the porch posts (Wesleyan)
+STEPS_PAINT = {443809778: 2.0}
 PARKING_DECKS = {"Parking Deck", "Tombigbee Cashless Parking Deck"}
 DROP_BUILDINGS = {"Popes Tavern"}              # a lot outline drawn round the real museum building
 
@@ -552,30 +564,198 @@ class Bake:
 
     # ----- stairs -----
     def make_stairs(self):
-        self.stairs = []
+        """What a flight gives up is walk, also for the flights beside it: first the ends that were cut back, then every flight that became
+        a slope, until no more do. The ends count three times, no more, or two flights that part at a small angle would eat each other up."""
+        notes, slopes, self.gave, self.known = self.notes, {}, [], {}
+        ends, turns = None, 0
+        while True:
+            self.notes = []
+            self.cut_stairs()
+            rows = [p for p in self.paths if p["kind"] == "steps"]
+            if ends is None:
+                ends = [(p, part) for p in rows if p["runs"] for part in p["free"] if length(part) > 0.3]
+            more = {id(p): (p, p["free"][0]) for p in rows if not p["runs"] and id(p) not in slopes}
+            if slopes and not more:
+                if turns == 2:
+                    break
+                turns, ends = turns + 1, [(p, part) for p in rows if p["runs"] for part in p["free"] if length(part) > 0.3]
+            slopes.update(more)
+            self.gave = [e for e in ends if id(e[0]) not in slopes] + list(slopes.values())
+        self.notes = notes + self.notes
+
+    def cut_stairs(self):
+        """Every flight stops at the edge of what it meets. p["runs"] holds what stays of it as steps, p["free"] what is walk now."""
+        self.stairs, self.slopes = [], []
         for p in (p for p in self.paths if p["kind"] == "steps"):
-            l = simplify(p["line"], 0.35)
-            self.stairs += [dict(a=a, b=b, width=round(p["w"], 1)) for a, b in zip(l, l[1:]) if math.dist(a, b) > 0.4]
+            line, first = STEPS_LINE.get(p["id"], (p["line"], 0.0))
+            l, rows = simplify(line, 0.35), []
+            L, taken = length(l), self.taken(p, l)
+            if first:
+                taken = [[0.0, max(first, taken[0][1] if taken[0][0] == 0 else 0.0)]] + [t for t in taken if t[0] > first]
+            y0, y1 = self.y(l[0]), self.y(l[-1])
+            rise = abs(y1 - y0)
+            # ends: level, flight, level, flight, level ... in meters along the line, two numbers for each level part
+            ends = [s for t in taken for s in t]
+            if not taken or taken[0][0] > 0:
+                ends = [0.0, 0.0] + ends
+            if not taken or taken[-1][1] < L:
+                ends = ends + [L, L]
+            flights = list(zip(ends[1::2], ends[2::2]))
+            stay = sum(b - a for a, b in flights)
+            p["runs"], p["free"], where = [], [], f"stairs {p['id']} at {[round(v, 1) for v in l[0]]}: {L:.1f} m, rise {rise:.2f}, slope {rise / L:.2f}"
+            if taken and (stay < STEPS_LEAST or stay < L / 4 or rise < STEPS_WALLED and stay < L / 2):
+                self.notes.append(f"{where}, {max(stay, 0):.1f} m left: a plain slope now")
+                p["free"], taken, flights = [line], [], []
+                p["paint"] = STEPS_PAINT.get(p["id"], p["w"])
+            elif taken:
+                # a walk that runs through the middle keeps its height, but the flights on both sides of it should be about as steep as each other
+                level, done = [y0], 0.0
+                for i, (a, b) in enumerate(flights[:-1]):
+                    done += b - a
+                    old = float(np.interp((ends[2 * i + 2] + ends[2 * i + 3]) / 2, [self.where(l, q) for q in l], [self.y(q) for q in l]))
+                    may = 0.25 if max(abs(old - y0) / done, abs(y1 - old) / (stay - done)) > 0.5 else 0.05
+                    level.append(min(old + may, max(old - may, y0 + (y1 - y0) * done / stay)))
+                level.append(y1)
+                knots = [(s, level[i // 2]) for i, s in enumerate(ends)]
+                for i, (s0, s1) in enumerate(flights):
+                    up = abs(level[i + 1] - level[i])
+                    if s1 - s0 < STEPS_LEAST:
+                        knots = [k for k in knots if k[0] not in (s0, s1)]
+                        self.notes.append(f"{where}: the piece from {s0:.2f} to {s1:.2f} m, rise {up:.2f}, is a plain slope now")
+                    else:
+                        p["runs"].append(self.part(line, s0, s1))
+                        rows.append(self.part(l, s0, s1))
+                        self.notes.append(f"{where}: steps from {s0:.2f} to {s1:.2f} m, slope {up / (s1 - s0):.2f}")
+                edges = [0.0] + [self.where(line, q) for r in p["runs"] for q in (r[0], r[-1])] + [length(line)]
+                p["free"] = [self.part(line, a, b) for a, b in zip(edges[::2], edges[1::2]) if b - a > 0.05]
+                at = 0.0
+                for a, b in zip(l, l[1:-1]):   # the bends inside a flight keep their height, those on level paving are level
+                    at += math.dist(a, b)
+                    knots.append((at, self.y(b) if any(s0 < at < s1 for s0, s1 in flights) else float(np.interp(at, [k[0] for k in knots], [k[1] for k in knots]))))
+                    knots.sort(key=lambda k: k[0])
+                self.slopes.append((p["w"], [(self.along(l, s), y) for s, y in knots]))
+            else:
+                p["runs"] = [line]
+                rows.append(l)
+            if not taken:                      # as it was: each piece of the line by itself
+                self.slopes += [(p["w"], [(a, self.y(a)), (b, self.y(b))]) for a, b in zip(l, l[1:]) if math.dist(a, b) > 0.4]
+            self.stairs += [dict(a=a, b=b, width=round(p["w"], 1)) for run in rows for a, b in zip(run, run[1:]) if math.dist(a, b) > 0.4]
+
+    @staticmethod
+    def along(line, s):
+        for a, b in zip(line, line[1:]):
+            d = math.dist(a, b)
+            if s <= d or b is line[-1]:
+                k = min(1.0, max(0.0, s / d))
+                return (a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k)
+            s -= d
+
+    @staticmethod
+    def where(line, p):
+        """How far along the line the point nearest to p lies."""
+        best, at = (1e9, 0.0), 0.0
+        for a, b in zip(line, line[1:]):
+            d, q = seg_near(p, a, b)
+            best = min(best, (d, at + math.dist(a, q)))
+            at += math.dist(a, b)
+        return best[1]
+
+    def part(self, line, s0, s1):
+        out, at = [self.along(line, s0)], 0.0
+        for a, b in zip(line, line[1:]):
+            at += math.dist(a, b)
+            if s0 + 0.02 < at < s1 - 0.02:
+                out.append(b)
+        return out + [self.along(line, s1)]
+
+    def others(self, p, l):
+        """The walks and streets round a flight as (line, half width), without its own approaches."""
+        out = []
+        x0, x1 = min(q[0] for q in l) - 12, max(q[0] for q in l) + 12
+        z0, z1 = min(q[1] for q in l) - 12, max(q[1] for q in l) + 12
+        for o in self.paths + [dict(id=o["id"], kind="walk", w=o["w"], line=part) for o, part in self.gave if o is not p]:
+            if o["kind"] == "steps" or not any(min(a[0], b[0]) < x1 and max(a[0], b[0]) > x0 and min(a[1], b[1]) < z1 and max(a[1], b[1]) > z0 for a, b in zip(o["line"], o["line"][1:])):
+                continue
+            parts = [o["line"]]
+            for end, back in ((l[0], l[1]), (l[-1], l[-2])):
+                left = []
+                for part in parts:
+                    if len(part) < 2 or line_near(end, part)[0] > 0.6:
+                        left.append(part)
+                        continue
+                    s = self.where(part, end)
+                    for arm in (self.part(part, s, length(part)), self.part(part, 0.0, s)[::-1]):
+                        if length(arm) < 0.3:
+                            continue
+                        far = self.along(arm, 2.0)
+                        turn = abs((math.atan2(far[1] - arm[0][1], far[0] - arm[0][0]) - math.atan2(end[1] - back[1], end[0] - back[0]) + math.pi) % math.tau - math.pi)
+                        if math.degrees(turn) > STEPS_OWN:
+                            left.append(arm)
+                        elif length(arm) > 8:
+                            left.append(self.part(arm, 6.0, length(arm)))
+                parts = left
+            out += [(q, o["w"] / 2) for q in parts if len(q) > 1]
+        return out
+
+    def taken(self, p, l):
+        """The stretches of a flight that lie on paving somebody else rides along, as [from, to] in meters along it. A bit over the edge of a stretch belongs to it."""
+        L, step = length(l), 0.05
+        half = p["w"] / 2 + (STEPS_WALL if max(abs(self.y(a) - self.y(b)) for a, b in zip(l, l[1:])) > STEPS_WALLED * 0.8 else 0.02)
+        ways, n = self.others(p, l), int(L / step)
+        if self.known.get(p["id"], [None])[0] == ways:
+            return self.known[p["id"]][1]
+        plazas = [list(r) for r in self.paving()] + [list(q) for q in self.lots] + [list(a) for a in self.aprons]
+        plazas = [q for q in plazas if min(math.dist(c, l[0]) for c in q) < 150]
+        discs = BRICK + self.floors
+        out = []
+        for i in range(n + 2):
+            s = min(L, i * step)
+            c, a, b = self.along(l, s), self.along(l, max(0.0, s - 0.02)), self.along(l, min(L, s + 0.02))
+            d = math.dist(a, b)
+            u = ((b[0] - a[0]) / d, (b[1] - a[1]) / d)
+            deep = 0.0
+            for k in range(-8, 9):
+                q = (c[0] - u[1] * half * k / 8, c[1] + u[0] * half * k / 8)
+                deep = max([deep] + [h - line_near(q, w)[0] for w, h in ways] + [r - math.dist(q, (x, z)) for x, z, r in discs] + [0.5 for r in plazas if inside(q, r)])
+            if deep > 0 and out and s - out[-1][1] < 0.3:
+                out[-1][1:] = [s, max(out[-1][2], deep)]
+            elif deep > 0:
+                out.append([s, s, deep])
+        # in the middle of a flight a hair over its side does not count
+        out = [[s0 - STEPS_OVER, s1 + STEPS_OVER] for s0, s1, deep in out if deep > 0.045 or s0 == 0 or s1 == L]
+        for t in out:                          # a scrap of stairs in front of a walk goes too
+            t[0] = 0.0 if t[0] < 0.7 else t[0]
+            t[1] = L if t[1] > L - 0.7 else t[1]
+        out = [t for t in out if t[1] - t[0] > 0.1]
+        self.known[p["id"]] = (ways, out)
+        return out
 
     def carve(self):
-        """Stairs run straight in the ground too, so the wheels and the drawn steps agree. Ground never pokes through a deck."""
+        """Stairs run straight in the ground too, so the wheels and the drawn steps agree. Where a flight was cut back the ground is level. Ground never pokes through a deck."""
         base = self.H.copy()
         acc, wt, top = (np.zeros_like(base) for _ in range(3))
-        for s in self.stairs:
-            a, b = s["a"], s["b"]
-            ya, yb = self.y(a), self.y(b)
-            i0, i1 = int((min(a[0], b[0]) - 5 - BOX[0]) / HSTEP), int((max(a[0], b[0]) + 7 - BOX[0]) / HSTEP)
-            j0, j1 = int((min(a[1], b[1]) - 5 - BOX[1]) / HSTEP), int((max(a[1], b[1]) + 7 - BOX[1]) / HSTEP)
+        for width, knots in self.slopes:
+            xs, zs = [q[0][0] for q in knots], [q[0][1] for q in knots]
+            i0, i1 = int((min(xs) - 5 - BOX[0]) / HSTEP), int((max(xs) + 7 - BOX[0]) / HSTEP)
+            j0, j1 = int((min(zs) - 5 - BOX[1]) / HSTEP), int((max(zs) + 7 - BOX[1]) / HSTEP)
             sl = (slice(max(j0, 0), max(j1, 0)), slice(max(i0, 0), max(i1, 0)))
             X, Z = self.X[sl], self.Z[sl]
-            dx, dz = b[0] - a[0], b[1] - a[1]
-            t = np.clip(((X - a[0]) * dx + (Z - a[1]) * dz) / (dx * dx + dz * dz), 0, 1)
-            w = np.clip(1 - (np.hypot(X - a[0] - dx * t, Z - a[1] - dz * t) - s["width"] / 2 - 0.8) / 2.0, 0, 1)
-            acc[sl] += w * (ya + (yb - ya) * t)
+            near, want = np.full(X.shape, 1e9), np.zeros(X.shape)
+            for (a, ya), (b, yb) in zip(knots, knots[1:]):
+                dx, dz = b[0] - a[0], b[1] - a[1]
+                if dx * dx + dz * dz < 1e-6:
+                    continue
+                t = np.clip(((X - a[0]) * dx + (Z - a[1]) * dz) / (dx * dx + dz * dz), 0, 1)
+                d = np.hypot(X - a[0] - dx * t, Z - a[1] - dz * t)
+                k = d < near
+                near[k], want[k] = d[k], (ya + (yb - ya) * t)[k]
+            w = np.clip(1 - (near - round(width, 1) / 2 - 0.8) / 2.0, 0, 1)
+            acc[sl] += w * want
             wt[sl] += w
             top[sl] = np.maximum(top[sl], w)
         k = wt > 0
         self.H[k] = base[k] * (1 - top[k]) + acc[k] / wt[k] * top[k]
+        self.even_out()
         for d in self.decks:
             L, at = length(d["line"]), 0.0
             ya, yb = self.deck_ends(d)
@@ -595,6 +775,73 @@ class Bake:
             s["steps"] = max(3, round(abs(s["yb"] - s["ya"]) / 0.16))
         for b in self.buildings:
             b["base"] = round(min(self.y(p) for p in resample(b["shape"] + b["shape"][:1], 1.0)), 2)
+
+    def even_out(self):
+        """The height file has a point every 2 m, so the foot of a flight reaches into the walk it meets. This moves the points round the
+        ends of the cut flights by a little: no bump for who rides along the walk, and still straight under the steps."""
+        cut = [(p, k) for p, k in self.slopes if len(k) > 2]
+        ends = np.array([q for _, knots in cut for q, _ in knots])
+        rows, cols, vals, want, n = [], [], [], [], 0
+        free = {}
+
+        def put(terms, y, weight):
+            """One wish: the sum of factor * height at each point should be y."""
+            nonlocal n
+            for (x, z), f in terms:
+                u, v = (x - BOX[0]) / HSTEP, (z - BOX[1]) / HSTEP
+                i, j = int(u), int(v)
+                u, v = u - i, v - j
+                for jj, ii, k in ((j, i, (1 - u) * (1 - v)), (j, i + 1, u * (1 - v)), (j + 1, i, (1 - u) * v), (j + 1, i + 1, u * v)):
+                    rows.append(n)
+                    cols.append(free.setdefault((jj, ii), len(free)))
+                    vals.append(f * k * weight)
+            want.append(y * weight)
+            n += 1
+        for width, knots in cut:
+            for (a, ya), (b, yb) in zip(knots, knots[1:]):
+                d = math.dist(a, b)
+                for s in np.arange(0.0, d, 0.5):
+                    k = s / d
+                    for o in (-0.6, 0.0, 0.6):
+                        q = (a[0] + (b[0] - a[0]) * k - (b[1] - a[1]) / d * o, a[1] + (b[1] - a[1]) * k + (b[0] - a[0]) / d * o)
+                        put([(q, 1.0)], ya + (yb - ya) * k, 1.0 if ya != yb else 0.5)
+        for p in self.paths:
+            if p["kind"] == "steps" or length(p["line"]) < 1.5:
+                continue
+            r = np.array(resample(p["line"], 0.25))
+            near = np.hypot(r[:, None, 0] - ends[None, :, 0], r[:, None, 1] - ends[None, :, 1]).min(1)
+            for i in np.nonzero(near < 5.0)[0]:
+                if i < 2 or i > len(r) - 3 or not (BOX[0] + 4 < r[i][0] < BOX[2] - 4 and BOX[1] + 4 < r[i][1] < BOX[3] - 4):
+                    continue
+                w = r[i + 2] - r[i - 2]
+                w = np.array((-w[1], w[0])) / max(1e-6, math.hypot(*w))
+                for o in (-0.6, 0.0, 0.6):
+                    put([(r[i] + w * o, 1.0), (r[i - 2] + w * o, -0.5), (r[i + 2] + w * o, -0.5)], 0.0, 8.0)
+        walls = {}                             # the halls stand on their ground: a point next to a wall moves by 15 cm at most
+        for b in self.buildings:
+            if np.hypot(ends[:, 0] - b["shape"][0][0], ends[:, 1] - b["shape"][0][1]).min() < 150:
+                rim = resample(b["shape"] + b["shape"][:1], 1.0)
+                at = {(int((z - BOX[1]) / HSTEP) + j, int((x - BOX[0]) / HSTEP) + i) for x, z in rim for i in (0, 1) for j in (0, 1)}
+                if any(c in free for c in at):
+                    walls[b["id"]] = (rim, at, min(self.y(q) for q in rim))
+        old = np.array([self.H[c] for c in free])
+        m = sparse.csr_matrix((vals, (rows, cols)), shape=(n, len(free)))
+        near, hard = set().union(*(w[1] for w in walls.values())), set()
+        for d in self.decks:                   # the bridges hang on the ground at their ends
+            for x, z in (d["line"][0], d["line"][-1]):
+                hard |= {(int((z - BOX[1]) / HSTEP) + j, int((x - BOX[0]) / HSTEP) + i) for i in (0, 1) for j in (0, 1)}
+        while True:
+            hold = sparse.diags([1e6 if c in hard else 1.0 if c in near else 0.1 for c in free])
+            new = old + sparse.linalg.spsolve((m.T @ m + hold).tocsc(), m.T @ (np.array(want) - m @ old))
+            most = np.array([0.15 if c in near else 0.5 for c in free])
+            new = np.clip(new, old - most, old + most)
+            for c, y in zip(free, new):
+                self.H[c] = y
+            more = [at for rim, at, y in walls.values() if abs(min(self.y(q) for q in rim) - y) > 0.01 and not at <= hard]
+            if not more:
+                break
+            hard = hard.union(*more)           # and not at all where the whole hall would sink or rise with it
+        self.notes.append(f"ground round the stairs: {len(free)} points moved, {np.abs(new - old).mean():.3f} m on average, {np.abs(new - old).max():.2f} m at most")
 
     def grade(self):
         """The hill at the north door of the parking deck. Only ground that was outside the old ride changes."""
@@ -755,9 +1002,11 @@ class Bake:
             if t["kind"] == "tree":
                 lot.hole(t["x"], -t["y"], ISLAND)
         for p in self.paths:
-            (lane if p["kind"] == "road" else walk).line(p["line"], p["w"], caps=p["kind"] != "steps" and not p.get("paved") and p["type"] != "apron")
-            if p["kind"] == "steps":
-                sb.line(p["line"], p["w"], caps=False)
+            (lane if p["kind"] == "road" else walk).line(p["line"], p.get("paint", p["w"]), caps=p["kind"] != "steps" and not p.get("paved") and p["type"] != "apron")
+            for run in p.get("runs", []):       # only what is still steps. The rest of the line is walk like any other
+                sb.line(run, p["w"], caps=False)
+            for part in p["runs"] + p["free"] if p["id"] in STEPS_LINE else []:
+                walk.line(part, p["w"], caps=False)
         for rim in self.paving():
             walk.poly(rim)
             if paved:
@@ -815,9 +1064,12 @@ class Bake:
         for p in self.paths if west_too and town else self.paths + self.gone:
             if old and p.get("new") or p.get("west") and not west_too or p.get("town") and not town:
                 continue
-            (lane if p["kind"] == "road" else walk).line(p["line"], p["w"], caps=p["kind"] != "steps" and not p.get("paved") and p["type"] != "apron")
+            (lane if p["kind"] == "road" else walk).line(p["line"], p.get("paint", p["w"]), caps=p["kind"] != "steps" and not p.get("paved") and p["type"] != "apron")
             if p["kind"] == "steps":
-                sb.line(p["line"], p["w"], caps=False)
+                for run in p.get("runs", [p["line"]]) if west_too and town else [p["line"]]:
+                    sb.line(run, p["w"], caps=False)
+                for part in p["runs"] + p["free"] if west_too and town and "runs" in p and p["id"] in STEPS_LINE else []:
+                    walk.line(part, p["w"], caps=False)
         if west_too and town:
             for a in self.aprons:
                 lane.poly(a)
@@ -932,8 +1184,11 @@ class Bake:
         js("stairs.json", [dict(s, a=r2([s["a"]])[0], b=r2([s["b"]])[0]) for s in self.stairs])
         js("walls.json", self.walls)
         js("decks.json", [dict({k: v for k, v in d.items() if k != "level"}, line=r2(d["line"])) for d in self.decks])
-        walks = [(p, p["line"] if p["kind"] == "road" or p.get("paved") else self.rideable(p["line"])) for p in self.paths if any(self.in_bounds(q) for q in resample(p["line"], 4.0))]
-        js("walks.json", [dict(kind=p["kind"], name=p["name"], width=p["w"], line=r2(l), **({"paved": True} if p.get("paved") else {})) for p, l in walks if l])
+        ways = []
+        for p in self.paths:                   # a flight that was cut back: walk, steps, walk
+            ways += [p] if p["kind"] != "steps" else [dict(p, line=r) for r in p["runs"]] + [dict(p, line=r, kind="walk") for r in p["free"] if length(r) > 0.3]
+        walks = [(p, p["line"] if p["kind"] == "road" or p.get("paved") else self.rideable(p["line"])) for p in ways if any(self.in_bounds(q) for q in resample(p["line"], 4.0))]
+        js("walks.json", [dict(kind=p["kind"], name=p["name"], width=p.get("paint", p["w"]), line=r2(l), **({"paved": True} if p.get("paved") else {})) for p, l in walks if l])
         js("paint.json", downtown.paint(self))
         js("props.json", pr)
         js("places.json", pl, GAME / "data")

@@ -16,6 +16,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	preload("res://scripts/view/baked.gd").from_scripts = true      # this bake comes first, so it builds everything from its script
 	var t: int = Time.get_ticks_msec()
 	var world: RefCounted = World.new()
 	if not world.load_world():

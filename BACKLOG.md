@@ -1,6 +1,7 @@
 # One Good Roar: backlog
 
 ## Out now
+- 0.12.0 On your phone: stairs that stop at the walk, about half the wait, smoother frames, faster rides, pages and a Menu made for a phone, students who walk the campus and wave, small camera moments, a What now plate, electives, goodbyes and three new star rewards
 - 0.11.0 First Friday: an evening on Court Street with music, stalls and chalk that your wheels draw with, a first day that shows a new rider around, hints for finds, the last plain buildings on campus, low walls you can hop, people downtown by day and a band that stays out of the picture
 - 0.10.0 Good rides: 14 tricks, ten wooden ramps, twelve campus runs against your own gold ghost, moving day with a couch in tow, Ride there on the map, three campus tours that drive by themselves, an Auto quality setting and tilt to steer
 - 0.9.0 The whole campus: 19 more buildings in full detail, the ball park with timed bases, a star show in the planetarium, evening and night with 565 lights, postcards of your own rides, a greenhouse, courts and 12 more true stories
@@ -14,17 +15,18 @@
 - 0.1.0 The first ride: the campus core, the e-scooter and the start screen
 
 ## Next, in order
-1. Fixes from the first rides on a real phone: sound, touch, tilt and speed
-2. A home game with a real scoreboard and a half time show
-3. The old stadium north of downtown
+1. On foot: step off any ride and walk, sit on benches, read the bricks round the fountain, eat inside the dining hall, make your own student with a major, 34 named shops on Court Street, a man with a big sign, free hugs from two lions, an apartment house on Cedar Street and fireworks
+2. Mane Card: people who ask you for a favor, points and coins to earn, a campus bookstore with clothes and new rides, and painted postcards of Florence and the Shoals to find
+3. Open doors: the inside of the library, the student centers, Norton Auditorium and every dorm, and the shuttle to the far apartments
+4. Ghost Walk: a lantern walk at night with five friendly ghosts and one odd dorm room
+5. Home game: a real scoreboard, a half time show and the rock by the tunnel
+6. Christmas on Court Street, the old stadium and a ride down to the river
 
 ## Ideas to choose from
-1. A ride down to the river, past the old mound and a famous house
-2. Lost blues records that add songs to the ride radio
-3. Film festival weekend with more odd cars to spot
-4. More songs for the singing contest
-5. Shops you can go inside
-6. More things to find, in the stadium and round the outer halls
+1. Lost blues records that add songs to the ride radio
+2. Film festival weekend with more odd cars to spot
+3. More songs for the singing contest
+4. More things to find, in the stadium and round the outer halls
 
 ## Not planned
 - Feeding or petting the lions
