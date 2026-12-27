@@ -483,6 +483,7 @@ while s < al.long - 4:
 for a, b in zip(hooks, hooks[1:]):
     if gap(a, b) < 16:
         rows["alley_strings"].append([*a, *b])
+rows["alley_strings"] = Y.get("more", []) + rows["alley_strings"]   # w14: through the block north of Mobile Street
 rows["murals"] = []
 for name, s, side in Y["pictures"]:
     done = False

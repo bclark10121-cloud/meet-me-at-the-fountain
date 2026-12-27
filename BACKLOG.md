@@ -1,6 +1,7 @@
 # Meet Me at the Fountain: backlog
 
 ## Out now
+- 0.17.0 Busy campus: the UNA President asks who you are and answers, students all over campus on foot, on bikes, boards and scooters, cats, dogs and raccoons, full parking decks, nine campus quests such as Left my book, Fire alarm and The last space, The Big Deal on Court Street with twelve tables and a purple bag, Graffiti Alley with a wall of your own, Rosalita's Cantina from the outside and a better office chair race
 - 0.16.0 Eleven languages: Spanish, French, Portuguese, Vietnamese, Chinese, Japanese, Korean, Arabic, Hindi and Nepali beside English, a globe on the start screen, the language of your own device on the first visit and pages that turn round for Arabic
 - 0.15.0 First evening: a note in your pocket and one more each year, a squirrel that runs off with your stamp card, a count from ten at the fountain with every string light on campus, a picture for home, three pictures of what waits tomorrow, and a note of your own for the next student or a friend
 - 0.14.1 The shuttle: 13 stops on campus and downtown. Press Use at the sign, pick a stop on the map and step out there
@@ -20,12 +21,11 @@
 - 0.1.0 The first ride: the campus core, the e-scooter and the start screen
 
 ## Next, in order
-1. Busy campus: a first minute where the UNA President asks who you are, your name, where you are from and your major, then lets you change your look, many more students on foot, on bikes, boards and scooters, parking decks full of cars, quests that send you all over campus such as Left my book, Fire alarm and The last space, a race on office chairs, an opening night on Court Street called The Big Deal with twelve tables, a purple bag and a dunk tank, a tour guide who walks backward and class outside on the first warm day
-2. Mane Card: 15 new rides to buy, find or earn, from a pizza scooter to a floating board, a paint bench for bikes and scooters, 36 skateboard decks, painted postcards of Florence and the Shoals, 24 little rubber squirrels to find, free T-shirts to collect, a book nobody wants to buy back and the socks the dryer ate
-3. Open doors: nine more rides, some of them made from things you find in the halls, the inside of the library, the student centers, Norton Auditorium, every dorm and the old ice cream shop downtown with its bar, its stools that spin and its wall of frames, a lounge with a pool table, a ping pong table and a TV on the ground floor of every dorm, the game room of the student center, chair races in the dorm hallways, the shuttle to the far apartments, a campus cat with a class schedule and the hunt for a signal on registration morning
-4. Ghost Walk: a lantern walk at night with five friendly ghosts, one odd dorm room, five more rides and the night the power goes out
-5. Home game: a real scoreboard, a half time show, five parade rides and the rock by the tunnel
-6. Christmas on Court Street, the old stadium and a ride down to the river
+1. Mane Card: 15 new rides to buy, find or earn, from a pizza scooter to a floating board, a paint bench for bikes and scooters, 36 skateboard decks, painted postcards of Florence and the Shoals, 24 little rubber squirrels to find, free T-shirts to collect, a book nobody wants to buy back and the socks the dryer ate
+2. Open doors: nine more rides, some of them made from things you find in the halls, the inside of the library, the student centers, Norton Auditorium, every dorm and the old ice cream shop downtown with its bar, its stools that spin and its wall of frames, a lounge with a pool table, a ping pong table and a TV on the ground floor of every dorm, the game room of the student center, chair races in the dorm hallways, the shuttle to the far apartments, a campus cat with a class schedule and the hunt for a signal on registration morning
+3. Ghost Walk: a lantern walk at night with five friendly ghosts, one odd dorm room, five more rides and the night the power goes out
+4. Home game: a real scoreboard, a half time show, five parade rides and the rock by the tunnel
+5. Christmas on Court Street, the old stadium and a ride down to the river
 
 ## Ideas to choose from
 1. Lost blues records that add songs to the ride radio
