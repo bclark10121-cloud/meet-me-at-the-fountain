@@ -30,6 +30,7 @@ The artist does not endorse this game.
 ## Font
 
 - Limelight by Sorkin Type Co. SIL Open Font License 1.1. The licence text is in `fonts/OFL-limelight.txt`.
+- Noto Sans SC, JP and KR by Adobe, Noto Sans Arabic and Noto Sans Devanagari by The Noto Project Authors. SIL Open Font License 1.1. Changes: cut down to the letters of the game's languages at weight 600. The licence text is in `fonts/OFL-noto.txt`.
 
 The painted shop signs downtown (`art/downtown/shop_signs.png`) use these too. Only the painted letters are in the game, not the fonts.
 
@@ -39,6 +40,10 @@ The painted shop signs downtown (`art/downtown/shop_signs.png`) use these too. O
 ## Moves
 
 - Universal Animation Library (Standard) by Quaternius. CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). https://quaternius.com. Eighteen clips, brought onto our own bodies by `tools/bake_moves.py` into `data/moves.pack`.
+
+## Languages
+
+- The translations were written with Claude and have not yet been read by native speakers.
 
 ## Made for this game
 
