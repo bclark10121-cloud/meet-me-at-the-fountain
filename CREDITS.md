@@ -1,6 +1,6 @@
 # Credits
 
-One Good Roar is an original game. Its code, rides, rider, start screen, sound effects and art are made for it. No personal names here (G1.11).
+Meet Me at the Fountain is an original game. Its code, rides, rider, start screen, sound effects and art are made for it. No personal names here (G1.11).
 
 Unofficial fan project, not tied to any school.
 
@@ -36,18 +36,24 @@ The painted shop signs downtown (`art/downtown/shop_signs.png`) use these too. O
 - SIL Open Font License 1.1 (https://openfontlicense.org): Righteous and Marcellus by Astigmatic, Coustard by The Coustard Project Authors (Vernon Adams), Graduate by Eduardo Tunni, Lilita One by Juan Montoreano, Lora by The Lora Project Authors (Cyreal), Sniglet by Haley Fiege with Brenda Gallo and Pablo Impallari, Fraunces by The Fraunces Project Authors, Space Mono by The Space Mono Project Authors, Cinzel Decorative by Natanael Gama, Rammetto One by The Rammetto Project Authors.
 - Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0): Chewy by Font Diner, Inc DBA Sideshow.
 
+## Moves
+
+- Universal Animation Library (Standard) by Quaternius. CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). https://quaternius.com. Eighteen clips, brought onto our own bodies by `tools/bake_moves.py` into `data/moves.pack`.
+
 ## Made for this game
 
-- Sound effects made in code with the `make_*.py` scripts in `tools/`. That covers the bells, the rides, the squirrels, the lions, the eagle, the food stops, the people, the parking deck, the wind of the seasons, the stadium crowd and the errands.
+- Sound effects made in code with the `make_*.py` scripts in `tools/`. That covers the bells, the rides, the squirrels, the lions, the eagle, the food stops, the Mane Market, the people, the parking deck, the wind of the seasons, the stadium crowd and the errands.
 - The march of the band (`tools/make_band.py`), the three songs of the singing contest and the five house bells (`tools/make_sing.py`). Our own tunes, written and played in code. No recording and no known tune was used.
 - The Greek Row houses, their names, letters and crests, the band, its uniforms and the crowd pictures. All made up for this game. They stand for no real chapter.
-- Downtown: the shops with their names and signs, the murals, the banners and the paw prints, drawn in code. The shop names are made up and stand for no real shop.
+- Downtown: the shops with their names and signs, the murals, the banners and the paw prints, drawn in code. The shop names are made up, all but one: Karen's Corner keeps its real name. Its lettering and its dragonfly are our own.
 - The Renaissance fair, its people and its joust. The dance (`tools/make_fair.py`) and the notes of the paws (`tools/make_paw_sounds.py`) are our own, played in code.
+- The man with the sign, his 24 signs (`tools/make_sign_man.py`) and his two sounds (`tools/make_sign_man_sounds.py`), made in code. The letters of the signs come from Lilita One and Chewy, see Font.
 - The start screen drawn in code.
 - The two pictures of the opening story made with Google's Gemini image model.
 - Icon picture and look sketches made with Google's Gemini image model. The icon was then resized and its ground settled to one color. The one color icon is cut from the same picture.
 - First Friday: the people, the stalls, the poster and the six chalk drawings (`tools/make_chalk.py`), our own shapes. The slow tune of the three musicians and the sounds of the chalk (`tools/make_friday_tune.py`) are our own, played in code. No real artist, shop or sponsor is in it.
 - The tunes somebody practices in the Music Building (`tools/make_practice.py`), the sounds of the baseball field (`tools/make_field_sounds.py`) and the crickets of the night (`tools/make_night_sounds.py`). Our own, made in code.
+- The fireworks at night, their paw and the two boxes: our own shapes. The whistle, the thumps and the crackle (`tools/make_firework_sounds.py`) are our own, made in code.
 
 ## Tools
 

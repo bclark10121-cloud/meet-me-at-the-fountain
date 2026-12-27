@@ -1,8 +1,8 @@
-# One Good Roar
+# Meet Me at the Fountain
 
-Four years, two lions, one good roar.
+Four years, two lions and one great time
 
-Game page: https://bclark10121-cloud.github.io/one-good-roar/
+Game page: https://bclark10121-cloud.github.io/meet-me-at-the-fountain/
 
 This repo holds the game page and the builds. The source is private. Unofficial fan project, not tied to any school.
 

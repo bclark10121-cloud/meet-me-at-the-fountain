@@ -9,8 +9,8 @@ C = {k: [tuple(p) for p in v] for k, v in DATA["corners"].items()}        # stre
 LOBES = [[(-26, 240), (134, 126), (263, 59), (404, 329), (439, 310), (597, 611), (617, 692), (183, 919), (-12, 547), (103, 486)],
          [(-117, 288), (-26, 240), (103, 486), (29, 568), (-12, 547)]]          # and what lies between Court and Pine Street
 STREETS = [("North Pine Street", (-119.5, 282.7), (29.07, 567.76)), ("North Wood Avenue", (233.3, 81), (390.56, 382.1))]
-NEAR = (-80.0, 40.0, 632.0, 930.0)             # its near map. bake_world.py shifts it onto the pixels of the first one
-HOMES = [(-80.0, 400.0, 632.0, 930.0), (264.0, 40.0, 632.0, 400.0)]     # where the ride needs it: what the campus map does not cover
+NEAR = (-235.0, 40.0, 632.0, 930.0)             # its near map. bake_world.py shifts it onto the pixels of the first one   # k1: west to Cedar Street, it was -80
+HOMES = [(-235.0, 400.0, 632.0, 930.0), (264.0, 40.0, 632.0, 400.0)]     # where the ride needs it: what the campus map does not cover
 BRICKS = [C["tuscaloosa"][0], C["tuscaloosa"][3], C["tennessee"][3], C["tennessee"][0]]      # the nine blocks. Every walk in here is red brick
 DECK = DATA["deck"]
 PLAZA = "East Mobile Street"                   # from Court to Seminary: brick from wall to wall, no cars, strings of lights over it

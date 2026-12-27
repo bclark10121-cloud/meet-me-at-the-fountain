@@ -3,7 +3,7 @@
 	"credit": "(c) OpenStreetMap contributors",
 	"sheets": [
 		{"id": "campus", "name": "Campus", "whole": "Whole campus", "picture": "res://data/world/map_page.png", "box": [-690.0, -456.0, 340.0, 410.0], "middle": [47.0, 27.0]},
-		{"id": "downtown", "name": "Downtown", "whole": "Whole town", "picture": "res://data/world/map_page_town.png", "box": [-135.0, 40.0, 645.0, 936.0], "middle": [200.0, 606.0]}
+		{"id": "downtown", "name": "Downtown", "whole": "Whole town", "picture": "res://data/world/map_page_town.png", "box": [-245.0, 40.0, 645.0, 936.0], "middle": [200.0, 606.0]}
 	],
 	"paper": "#F4E8C8",
 	"near": 1.0,
@@ -37,7 +37,7 @@
 	"halls_note": "These have their names in the closer view, visited or not, and stand in Find a place. middle: where Closer goes when the rider is on the other sheet. A fifth word in big: only on this sheet. U1, 0.12.0.",
 	"halls": [
 		"rice_hall", "rivers_hall", "olive_hall", "mattielou_hall", "hawthorne_hall", "covington_hall",
-		"lagrange_hall", "lafayette_hall", "powers_hall", "rogers_hall", "raburn_wing", "keller_hall",
+		"lagrange_hall", "lafayette_hall", "cedar_arms", "powers_hall", "rogers_hall", "raburn_wing", "keller_hall",
 		"bibb_graves_hall", "willingham_hall", "wesleyan_hall", "stevens_hall", "harrison_hall", "coby_hall",
 		"computing_and_mathematics_building", "science_building", "communications_building", "art_building", "music_building", "norton_auditorium",
 		"george_s_lindsey_theatre", "collier_library", "guillot_university_center", "gunn_university_commons", "student_recreation_center", "towers_cafeteria",

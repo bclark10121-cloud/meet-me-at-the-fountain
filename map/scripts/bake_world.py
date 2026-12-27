@@ -9,6 +9,7 @@ The same input always gives the same files."""
 import hashlib, json, math, random, re, sys, zlib
 from pathlib import Path
 import numpy as np
+import cedar          # k1
 import downtown
 import west
 from PIL import Image, ImageDraw
@@ -247,6 +248,15 @@ class Bake:
                 self.old_shape[lot["id"]] = self.buildings[-1]["shape"]
                 self.buildings[-1] = dict(id=lot["id"], name=lot["name"], kind="house", tone="house", levels=2, height=round(2 * FLOOR + FLOOR_ADD, 1), base=0.0, roof="hip",
                                           shape=shape[::-1] if area(shape) > 0 else shape)
+        for b in self.buildings:               # k1: the Cedar Arms stand true to the street, and their walkway is open
+            if b["id"] in cedar.HOUSES:
+                h = cedar.HOUSES[b["id"]]
+                self.old_shape[b["id"]] = b["shape"]      # the shadow and the older trees know the whole roof
+                b.update(shape=[list(p) for p in cedar.core(h)], levels=2, height=6.6, roof="gable")
+                if area(b["shape"]) > 0:
+                    b["shape"].reverse()
+            elif b["id"] in cedar.BACK:        # k1: a step away from the walk of Irvine Avenue
+                b["shape"] = [[round(x + cedar.BACK[b["id"]][0], 2), round(z + cedar.BACK[b["id"]][1], 2)] for x, z in b["shape"]]
         row = table[LAGRANGE["name"]]
         self.buildings.append(dict(id="lagrange_hall", name=LAGRANGE["name"], kind="hall", tone="campus", levels=row["levels"], height=round(row["levels"] * FLOOR + FLOOR_ADD, 1),
                                    base=0.0, roof=row["roof"], shape=[[round(v, 1) for v in at_lagrange(*p)] for p in LAGRANGE["shape"]],
@@ -328,6 +338,9 @@ class Bake:
             for part in [line] if marks or kind == "apron" else self.clip(line, kind, -501 - i, []) or [line]:
                 self.paths.append(dict(id=-501 - i, kind="road" if kind == "apron" else kind, type=dict(road="service", apron="apron").get(kind, "footway"), name="", w=w, side="", line=part, new=True, west=True, town=True, **marks))
         self.lots = [west.LOTS.get(w["id"], w["line"]) for w in self.ways if w["t"].get("amenity") == "parking" and "building" not in w["t"] and in_box(w["line"]) and len(w["line"]) > 3]
+        for i, (kind, w, line, marks) in enumerate(cedar.WALKS):      # k1
+            self.paths.append(dict(dict(id=-801 - i, kind=kind, type="footway", name="", w=w, side="", line=line, new=True, west=True, town=True, cedar=True), **marks))
+        self.lots += cedar.LOTS                # k1
         self.parking = [w["line"] for w in self.ways if w["t"].get("amenity") == "parking" and "building" not in w["t"] and in_box(w["line"]) and len(w["line"]) > 3]
 
         for i, (w, line) in enumerate(downtown.pockets(self)):
@@ -484,8 +497,8 @@ class Bake:
         self.b_sd = self.bounds_grid(self.grow(ring, LOBES + [NORTH_LOBE] + west.LOBES + [self.wider(west.OUTLINE, west.OUT_GROW)], north + [self.chain(*s) for s in west.STREETS], (-700.0, -470.0, 300.0, 440.0)))
         self.west_sd = self.b_sd                                    # the ride of 0.7
         self.west_bounds = self.bounds
-        self.b_sd = self.bounds_grid(self.grow(ring, LOBES + [NORTH_LOBE] + west.LOBES + [self.wider(west.OUTLINE, west.OUT_GROW)] + downtown.LOBES,
-                                               north + [self.chain(*s) for s in west.STREETS + downtown.STREETS], (-700.0, -470.0, 660.0, 960.0)))
+        self.b_sd = self.bounds_grid(self.grow(ring, LOBES + [NORTH_LOBE] + west.LOBES + [self.wider(west.OUTLINE, west.OUT_GROW)] + downtown.LOBES + [cedar.LOBE],      # k1: the last one
+                                               north + [self.chain(*s) for s in west.STREETS + downtown.STREETS + cedar.STREETS], (-700.0, -470.0, 660.0, 960.0)))
 
     def bounds_grid(self, ring):
         b = Mask(BOX, 1.0)
@@ -1189,7 +1202,7 @@ class Bake:
             ways += [p] if p["kind"] != "steps" else [dict(p, line=r) for r in p["runs"]] + [dict(p, line=r, kind="walk") for r in p["free"] if length(r) > 0.3]
         walks = [(p, p["line"] if p["kind"] == "road" or p.get("paved") else self.rideable(p["line"])) for p in ways if any(self.in_bounds(q) for q in resample(p["line"], 4.0))]
         js("walks.json", [dict(kind=p["kind"], name=p["name"], width=p.get("paint", p["w"]), line=r2(l), **({"paved": True} if p.get("paved") else {})) for p, l in walks if l])
-        js("paint.json", downtown.paint(self))
+        js("paint.json", downtown.paint(self) + cedar.paint())      # k1
         js("props.json", pr)
         js("places.json", pl, GAME / "data")
 

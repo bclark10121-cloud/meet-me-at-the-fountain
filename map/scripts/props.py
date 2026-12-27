@@ -1,6 +1,7 @@
 """Trees, benches, racks, lamps, markers and place names for bake_world.py."""
 import math, random, re
 import numpy as np
+import cedar          # k1
 import downtown
 import west
 from scipy import ndimage as ndi
@@ -106,7 +107,7 @@ def town_props(b, rows, box, dist, at):
         for q in list(list_):
             if b.in_west(q[:2], -4) or not downtown.is_town(q):
                 continue
-            why = downtown.not_here(q[:2], name) or (at(paved, q) < gap and (name in ("trees", "lamps") or at(street, q) < 0.3) and "paving")
+            why = downtown.not_here(q[:2], name) or cedar.not_here(q[:2]) and "the Cedar Arms" or (at(paved, q) < gap and (name in ("trees", "lamps") or at(street, q) < 0.3) and "paving")
             if why:
                 list_.remove(q)
                 gone.setdefault((name, why), []).append(q[:2])
@@ -254,7 +255,7 @@ def make_props(b):
     lamps = []
     by_length = sorted(walks, key=lambda w: -length(w["line"]))
     # the core first and in the same order as ever, then the walks by the halls outside it
-    for w, held in [(w, b.in_core) for w in by_length if not w.get("new")] + [(w, lambda p: b.at_grid(b.north_sd, p) > 0) for w in by_length if not w.get("west")] + [(w, b.in_west) for w in by_length if not w.get("town")] + [(w, lambda p: b.in_bounds(p) and not b.in_west(p, -4) and not downtown.in_bricks(p)) for w in by_length if not w.get("paved")]:
+    for w, held in [(w, b.in_core) for w in by_length if not w.get("new")] + [(w, lambda p: b.at_grid(b.north_sd, p) > 0) for w in by_length if not w.get("west")] + [(w, b.in_west) for w in by_length if not w.get("town")] + [(w, lambda p: b.in_bounds(p) and not b.in_west(p, -4) and not downtown.in_bricks(p)) for w in by_length if not w.get("paved") and not w.get("cedar")] + [(w, b.in_bounds) for w in by_length if w.get("cedar")]:      # k1: the last one
         if w["side"] == "crossing" or length(w["line"]) < 30 or not held(w["line"][len(w["line"]) // 2]):
             continue
         r, side = resample(w["line"], 14.0), 1
@@ -377,6 +378,6 @@ def make_places(b):
             c = (sum(p[0] for p in near) / len(near), sum(p[1] for p in near) / len(near))
             c = min(near, key=lambda p: math.dist(p, c))
             add(n, c[0], c[1], 18)
-    for i, n, x, z, r in SIGHTS + WEST_SIGHTS + west.DATA["places"] + downtown.PLACES:
+    for i, n, x, z, r in SIGHTS + WEST_SIGHTS + west.DATA["places"] + downtown.PLACES + [cedar.PLACE]:      # k1
         add(n, x, z, r, i)
     return out
