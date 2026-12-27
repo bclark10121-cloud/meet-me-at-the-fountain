@@ -1,6 +1,7 @@
 # Meet Me at the Fountain: backlog
 
 ## Out now
+- 0.14.1 The shuttle: 13 stops on campus and downtown. Press Use at the sign, pick a stop on the map and step out there
 - 0.14.0 Race day: races down both parking decks and fifteen races all over campus against twelve classmates, three cups, your best times, Bango cards, Bingo Bango at the Guillot Center, a Mane Card photo tent where you make your student, a gold line from your first step, clear steps in every quest, a better run and no benches in front of the tents
 - 0.13.0 On foot: the new name, a start on foot, a first day with tents round the fountain, free clothes and a free first ride, walking and running, your own student with a name, pronouns, a body, a face and a major, gold coins, a card to keep them on and a campus bookstore, a drone show with your name in it, string lights, fireworks, Christmas and the hour from your own device, a start screen that is alive, the dining hall, named bricks, Cedar Arms, 34 named shops on Court Street, a man with a big sign, free hugs from two lions, a gold line, street names, a Use button, new controller buttons, better touch buttons, saves you can keep as a file and a card with the way to the real UNA
 - 0.12.0 On your phone: stairs that stop at the walk, about half the wait, smoother frames, faster rides, pages and a Menu made for a phone, students who walk the campus and wave, small camera moments, a What now plate, electives, goodbyes and three new star rewards
