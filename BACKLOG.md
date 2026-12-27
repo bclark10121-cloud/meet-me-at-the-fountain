@@ -1,6 +1,7 @@
 # Meet Me at the Fountain: backlog
 
 ## Out now
+- 0.14.0 Race day: races down both parking decks and fifteen races all over campus against twelve classmates, three cups, your best times, Bango cards, Bingo Bango at the Guillot Center, a Mane Card photo tent where you make your student, a gold line from your first step, clear steps in every quest, a better run and no benches in front of the tents
 - 0.13.0 On foot: the new name, a start on foot, a first day with tents round the fountain, free clothes and a free first ride, walking and running, your own student with a name, pronouns, a body, a face and a major, gold coins, a card to keep them on and a campus bookstore, a drone show with your name in it, string lights, fireworks, Christmas and the hour from your own device, a start screen that is alive, the dining hall, named bricks, Cedar Arms, 34 named shops on Court Street, a man with a big sign, free hugs from two lions, a gold line, street names, a Use button, new controller buttons, better touch buttons, saves you can keep as a file and a card with the way to the real UNA
 - 0.12.0 On your phone: stairs that stop at the walk, about half the wait, smoother frames, faster rides, pages and a Menu made for a phone, students who walk the campus and wave, small camera moments, a What now plate, electives, goodbyes and three new star rewards
 - 0.11.0 First Friday: an evening on Court Street with music, stalls and chalk that your wheels draw with, a first day that shows a new rider around, hints for finds, the last plain buildings on campus, low walls you can hop, people downtown by day and a band that stays out of the picture
@@ -16,8 +17,8 @@
 - 0.1.0 The first ride: the campus core, the e-scooter and the start screen
 
 ## Next, in order
-1. Race day: races down the parking deck, fifteen races all over campus against twelve students you get to know, three cups, a board of best times and Bingo Bango with a new card every week
-2. First evening: a note, a squirrel with something of yours, pencils in the fountain and three pictures of what waits tomorrow
+1. First evening: a note, a squirrel with something of yours, pencils in the fountain and three pictures of what waits tomorrow
+2. Languages: Spanish first, then French, Portuguese and Vietnamese, then six more
 3. Busy campus: many more students on foot, on bikes, boards and scooters, parking decks full of cars, quests that send you all over campus such as Left my book, Fire alarm and The last space, a race on office chairs, an opening night on Court Street called The Big Deal with twelve tables, a purple bag and a dunk tank, a tour guide who walks backward and class outside on the first warm day
 4. Mane Card: 15 new rides to buy, find or earn, from a pizza scooter to a floating board, a paint bench for bikes and scooters, 36 skateboard decks, painted postcards of Florence and the Shoals, 24 little rubber squirrels to find, free T-shirts to collect, a book nobody wants to buy back and the socks the dryer ate
 5. Open doors: nine more rides, some of them made from things you find in the halls, the inside of the library, the student centers, Norton Auditorium, every dorm and the old ice cream shop downtown with its bar, its stools that spin and its wall of frames, a lounge with a pool table, a ping pong table and a TV on the ground floor of every dorm, the game room of the student center, chair races in the dorm hallways, the shuttle to the far apartments, a campus cat with a class schedule and the hunt for a signal on registration morning

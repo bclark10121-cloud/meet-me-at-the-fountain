@@ -1,6 +1,6 @@
 # Credits
 
-Meet Me at the Fountain is an original game. Its code, rides, rider, start screen, sound effects and art are made for it. No personal names here (G1.11).
+One Good Roar is an original game. Its code, rides, rider, start screen, sound effects and art are made for it. No personal names here (G1.11).
 
 Unofficial fan project, not tied to any school.
 
