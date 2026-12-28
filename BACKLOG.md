@@ -1,6 +1,7 @@
 # Meet Me at the Fountain: backlog
 
 ## Out now
+- 0.17.1 Fast start: the start screen comes up much sooner in the browser. The campus loads behind it and a line shows how far it is
 - 0.17.0 Busy campus: the UNA President asks who you are and answers, students all over campus on foot, on bikes, boards and scooters, cats, dogs and raccoons, full parking decks, nine campus quests such as Left my book, Fire alarm and The last space, The Big Deal on Court Street with twelve tables and a purple bag, Graffiti Alley with a wall of your own, Rosalita's Cantina from the outside and a better office chair race
 - 0.16.0 Eleven languages: Spanish, French, Portuguese, Vietnamese, Chinese, Japanese, Korean, Arabic, Hindi and Nepali beside English, a globe on the start screen, the language of your own device on the first visit and pages that turn round for Arabic
 - 0.15.0 First evening: a note in your pocket and one more each year, a squirrel that runs off with your stamp card, a count from ten at the fountain with every string light on campus, a picture for home, three pictures of what waits tomorrow, and a note of your own for the next student or a friend
@@ -21,22 +22,53 @@
 - 0.1.0 The first ride: the campus core, the e-scooter and the start screen
 
 ## Next, in order
-1. Mane Card: 15 new rides to buy, find or earn, from a pizza scooter to a floating board, a paint bench for bikes and scooters, 36 skateboard decks, painted postcards of Florence and the Shoals, 24 little rubber squirrels to find, free T-shirts to collect, a book nobody wants to buy back and the socks the dryer ate
-2. Open doors: nine more rides, some of them made from things you find in the halls, the inside of the library, the student centers, Norton Auditorium, every dorm and the old ice cream shop downtown with its bar, its stools that spin and its wall of frames, a lounge with a pool table, a ping pong table and a TV on the ground floor of every dorm, the game room of the student center, chair races in the dorm hallways, the shuttle to the far apartments, a campus cat with a class schedule and the hunt for a signal on registration morning
-3. Ghost Walk: a lantern walk at night with five friendly ghosts, one odd dorm room, five more rides and the night the power goes out
-4. Home game: a real scoreboard, a half time show, five parade rides and the rock by the tunnel
-5. Christmas on Court Street, the old stadium and a ride down to the river
+1. Mane Card: brand new students, drawn and built from zero, with all new movement. They walk, run, stand, sit and ride like real people. The same care for every ride and for the wheelchair. Then: a wheelchair you can use from the first day, everywhere, 12 new rides to buy, find or earn, from a pizza scooter to a floating board, a paint bench for bikes and scooters, 36 skateboard decks, painted postcards of Florence and the Shoals, 24 little rubber squirrels to find, free T-shirts to collect, a star show of 60 seconds in the planetarium, a book nobody wants to buy back and the socks the dryer ate
+2. Open doors: a new map with the list of places on the left. Pick a place and the map shows that one place, big and clear. Then the inside of the library, the student centers with their game room, Norton Auditorium and the old ice cream shop downtown with its bar, its stools that spin and its wall of frames. Nine more rides, some of them made from things you find in the halls. Silent disco in the recreation center: forty people dance and it is dead quiet. Then you put the headphones on. International night in the great hall: a table for each country, hello in eleven languages, a stamp for every one you say and a dance you learn on the spot. A squeaky book cart in the library: put the books back by color and read what earlier students left between the pages, from doodles to a very old bus ticket. A cork board with odd jobs: a stack of flyers for a dorm, a picture of a notice for somebody who is late, a lost textbook. The lost and found: lanyards, earphones, umbrellas and one single shoe, and you work out whose they are. Student radio: pick the songs in a small studio, and the voice between them talks about what happened on campus today. A quiet lecture hall at night: leave a small drawing or a kind note on the corner of a desk, and find the one somebody left for you
+3. Dorm life: every dorm from the inside, with a lounge on the ground floor, a pool table, a ping pong table and a TV. A watch party on the couch: far too many people, one tiny screen, and whoever brings the popcorn gets the good seat and the good stories. A puzzle on the table that is never finished: fit in two or three pieces when you pass, and the others go on while you are away. Cup Toss in the lounge: ten cups in a triangle on a long table, a light ball and somebody from your floor at the other end. Aim, toss, bounce it for two cups, call the last cup. There is only water in the cups, and whoever loses wipes the table. Chair races in the hallways. A whiteboard on your door with a question a day, such as "Favorite snack when it rains?", and the answers and scribbles of the whole floor when you come back. A laundry room where you fold warm socks into pairs and talk to sleepy neighbors while the washer runs. Vending machines with a mind of their own, strange snacks and a sticker now and then. The shuttle to the far apartments, a campus cat with a class schedule and the hunt for a signal on registration morning
+4. Game on: big ramps and speed strips, and four things to play outside. Ramps you can see from far away: kickers, long tables, longer rails and curbs to slide along, rows of cones to weave through and a ramp park on an empty lot, with a chalk line that shows how far you flew and your best jump beside it. Speed strips: gold arrows painted on the ground. Ride over them and you are faster for a few seconds, on every ride. Where was this? One picture of a spot on campus each day, the same for every player. Ride there, stand where the camera stood and take it again. At the end a row of colored squares to send to a friend. Purple and Gold: capture the flag across the whole campus, with twenty classmates and two lion banners. Trash can golf: nine holes with a flying disc, from the library to the stadium, against your own best round. Drive the shuttle for one round, with everybody's stop in your head and one person who only wants to ride along. And a camera for squirrels, cats, dogs, raccoons and birds with an album of its own, a printed list of odd sights to catch as instant pictures, such as a crooked brick, a tree with a strange shape or a sunset in a window, all pinned to a cork board in your room, a circle on the lawn where a flying disc or a footbag goes round and nobody counts out loud, and the bell tower on the hour: somebody needs a coffee, a note or their sheet music on the far side of the lawn before the bells ring
+5. Ghost Walk: a lantern walk at night with five friendly ghosts, one odd dorm room, five more rides and the night the power goes out. Rubbings: paper and a purple crayon for plaques, old letters and carved stones, by lantern light if you like. And one vending machine that only works at night. Afterwards the roof of the parking deck is open: hot tea from a flask, a cheap pair of binoculars, a friend and the constellations you know from the planetarium
+6. Snow day: school is out, trays become sleds and the hill by the amphitheater opens. Snowball fight: purple against gold on the big lawn while the winter theme is on. Roll, throw, duck behind a snow wall you build yourself. A hit only leaves a white hat and everybody laughs. The snow comes back every morning. The primal scream: the night before finals week the lights go on in every dorm window, somebody counts down and the whole campus screams. You hold the button and scream along. Then it is very quiet, a squirrel answers and Leo looks up. He is saving his
+7. Home game: a real scoreboard, a half time show, five parade rides and the rock by the tunnel. Family weekend: show your people around. They want to see everything and take the same picture nine times. The swap table every Saturday, where students trade mugs, sweaters, plants, records and lamps. A picnic blanket on the lawn with things from your own room on it. Mail your postcards to somebody you met: they write back and put yours on their wall. A rubbing of the real paw print in the rock. Movie night on the lawn: hang the sheet, set out the chairs, share the popcorn and watch a very short film
+8. Slow days: a release with nothing to win. A rainy day with purple umbrellas to borrow at every door, one of them for two, puddles worth riding through and chalk that washes away. A hammock of your own between any two oaks. The campus paper to read in it, with a front page about you. A sketchbook at the lion yard for a yawn, a stretch or a tail, with one page for the two lions who lived here before. A focus mix for your own bench: rain, bells far away, footsteps and pages. A bench at a busy shuttle stop, where somebody carries too many pizza boxes and a dog wears rain boots. A raised bed of your own at the greenhouse, with small cuttings to give away
+9. Christmas on Court Street, the old stadium and a ride down to the river. Somebody is cold: lend a scarf, a sweater or a cup of hot cocoa, and it comes back later with a thank you sewn inside
+
+## Planned, release still open
+1. The year at UNA: eight campus traditions, each on its own day of the school year, with a page of stamps in the Journal. Founders' Day with a walk back to 1830, the lighting of the fountain in spring, the Lucky Dip in August, the scholarship competition with a talent of your own on the big stage, a day with a paint roller for the paw prints between downtown and campus, the granite rock the team touches before a home game, the spring concert and the singing show in February
 
 ## Ideas to choose from
-1. Lost blues records that add songs to the ride radio
-2. Film festival weekend with more odd cars to spot
-3. More songs for the singing contest
-4. More things to find, in the stadium and round the outer halls
-5. Race the ghost of a friend, sent as a small file
-6. A roommate who arrives in the same minute as you, with other opinions and another major
-7. Older students who show off what you cannot have yet and tell you how they got it
-8. Something else at the fountain every day: nine umbrellas, a band with one song, free pancakes, chess with a squirrel
-9. Long term: ride together, a room by code for up to eight friends, in the browser and on Android at the same time
+
+### Something new every day
+1. Something else at the fountain every day: nine umbrellas, a band with one song, free pancakes, chess with a squirrel
+
+### Play with everybody
+2. The foam party: ride in as yourself and come out as a cloud
+3. A game night: one small arcade machine with a squirrel game in it, a campus team and a final on the big screen
+4. Hide and seek in the library after closing time
+
+### Your own student
+5. The yearbook: one page at the end of each year. You pick the picture, and everybody you met signs it in their own way
+6. A letter to yourself: write it on the first day, seal it and open it at graduation
+7. A class for your major: one short thing to do for each college, such as paint a wall, play eight notes, find a rock or listen to a heartbeat
+8. Paint your cap before graduation, and see it from above when everybody throws them
+9. A roommate who arrives in the same minute as you, with other opinions, another major and a talent for covering your half of the room in sticky notes
+10. Older students who show off what you cannot have yet and tell you how they got it
+
+### Campus life
+11. The new lab in the library: draw a sticker, a poster or a little figure and print it. Then put it on your ride, your wall or a notice board
+12. Six campus dogs in the library in finals week, and a line out of the door
+13. The elevator in the tallest dorm stops between two floors, with you, your professor and a pizza
+14. The appeals court for parking tickets, with a student judge who takes it very seriously
+15. The spring concert: carry a cable, find the lost drum and watch the show from the side of the stage
+16. Alumni weekend: come back years later with gray in your hair and help a lost freshman find the fountain
+17. More campus quests: the only printer that works, papers in the wind, the lion head that is not where it should be, posters for the concert and a singer in the wrong building ten minutes before the curtain
+
+### More of what is there
+18. Lost blues records that add songs to the ride radio
+19. Film festival weekend with more odd cars to spot
+20. More songs for the singing contest
+21. More things to find, in the stadium and round the outer halls
+22. Race the ghost of a friend, sent as a small file
+23. Long term: ride together, a room by code for up to eight friends, in the browser and on Android at the same time
 
 ## Not planned
 - Feeding or petting the lions

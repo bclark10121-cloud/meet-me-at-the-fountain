@@ -5,215 +5,261 @@
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Meet Me at the Fountain</title>
 		<style>
-html, body, #canvas {
-	margin: 0;
-	padding: 0;
-	border: 0;
-}
-
-body {
-	color: white;
-	background-color: black;
-	overflow: hidden;
-	touch-action: none;
-}
-
-#canvas {
-	display: block;
-}
-
-#canvas:focus {
-	outline: none;
-}
-
-#status, #status-splash, #status-progress {
-	position: absolute;
-	left: 0;
-	right: 0;
-}
-
-#status, #status-splash {
-	top: 0;
-	bottom: 0;
-}
-
-#status {
-	background-color: #eaf4f2;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	visibility: hidden;
-}
-
-#status-splash {
-	max-height: 100%;
-	max-width: 100%;
-	margin: auto;
-}
-
-#status-splash.show-image--false {
-	display: none;
-}
-
-#status-splash.fullsize--true {
-	height: 100%;
-	width: 100%;
-	object-fit: contain;
-}
-
-#status-splash.use-filter--false {
-	image-rendering: pixelated;
-}
-
-#status-progress, #status-notice {
-	display: none;
-}
-
-#status-progress {
-	bottom: 10%;
-	width: 50%;
-	margin: 0 auto;
-}
-
-#status-notice {
-	background-color: #5b3943;
-	border-radius: 0.5rem;
-	border: 1px solid #9b3943;
-	color: #e0e0e0;
-	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
-	line-height: 1.3;
-	margin: 0 2rem;
-	overflow: hidden;
-	padding: 1rem;
-	text-align: center;
-	z-index: 1;
-}
+@font-face { font-family: Limelight; src: url(data:font/woff2;base64,d09GMgABAAAAAAQMAAwAAAAABkgAAAO9AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYGYABsEQgKhyCFYQE2AiQDMAsaAAQgBQYHIBuaBEAeg23buAycoWKI4eXPeEs0iGoN61kII7tEJw+oELk8kn5276Ie7of3zFcw7QnIIDcHOifnIK/LYAWDPgEgDu6GiQcmgUYeWbCBc+qmURiF4wlNfGKjKGuwWeSPZztVgzUe7OANiAfm6zYPEUGqdq1JPnUwBPACABSC4ImgzVPZDhbsQYEnSOy6U79lTFUDCiiFkYNDy8ygDjMWuq7+txaGz81UUSbLrvPj+G/6NRCERow0jH0zAD80ijha2EAokcSSTKYDWDGGJDIewfniPHbXKccdddDeCJAJ4sAXyIsZYYAPSADICgBmMMRB5UncskSGWCExLgE+RsNfNTkQRyekUqEMV8cQApafl9baHJLKuEgJRhSPzxj27u/VxfBcPFclKCfOh6LC9qA4Jd2oYDgrMBbZtIPHbKS8qKqp2pmSXt2d5N5bdtBgvASMx0Yr/h4CITCcgOVVlFcRIM/SsDxKRdGH+s5sBzG1XlxvvJ4bY0QTtVdmU0NCGS7ns3/0kk0sQdvfrQ9RIXKxDBekEjl89txJcAnbhUmLtK6uktiOIATGclYoGKlHrVZiHS9oe20JsgPhhHMRjIDl96UKqZAdPc7uRIjpYqXdmS5qJgK5sPTHOu0q8hbLOFQtb3PxFosX2/5j1xmEcTU6ndSVagYZD9eKYq7CIoP2wZNq9Y37ryZbY/oHbhuOKgzuj5hpXw7/8WE6btdt4oDZasNIYuF9io4vLdredzs/uiTu1FRxfFkC21SAavrpE8HIzgD9P5uTZdTx+GGzfhPaciLvvndgd7oyr2B+gZZG/mKZsKY4BJa/+ZKaZGjVP6z5Y3aTPe8+Hzk0Ma79bG/lSNNbC+22XcvkOw4UZnWT8Z9/12mM/b4WDNXfa0IUL8mbhvP+VAc6Z6sBCXYdyZ85Bv6rH6f7r1v0t3O7thpf3r4EupOvMZsknUgoDzzdOPdR6EqPedu1mP/inTMnHoQqXpLQF5mjuLBu9Wjvz39HT3R2vX5zqH9o5M/08YNjgyYf5ohVrq3Pb658zKwvryxjVF1DYFVAdRQ0zuOjA3ODeaq9ytP+lUG8eRma/OBF/CRlBmfD4nUmWLW6ep71/NmXj8fNBY+Aceyl8n6bqnlfYjxcSiKdyJ4RJQAggLDKfX3uyWDV+dPl7gYAz8+GHQTg12iGP0idc50UmgBuKAAEXNv+bQLXVeDlvOuMZzTcS3oBeQJmLdzQnc2WwoTVot8+4Ir6xmn7kCtWl359nhD7icsI4EXuHQPBuKBRc3anEwAAAA==) format('woff2'); }
+html, body, #canvas { margin: 0; padding: 0; border: 0; }
+body { color: #3A1F5D; background-color: #eaf4f2; overflow: hidden; touch-action: none; }
+#canvas { display: block; }
+#canvas:focus { outline: none; }
+#ld { position: fixed; inset: 0; overflow: hidden; background: #EAF4F2; transition: opacity .35s; user-select: none; -webkit-user-select: none; }
+#ld.dark { background: #1B1E3C; }
+#ld.gone { opacity: 0; pointer-events: none; }
+#ld img { position: absolute; opacity: 0; transition: opacity .25s; }
+#ld img.on { opacity: 1; }
+#ld-name { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; font-family: Limelight, Georgia, serif; line-height: 1; color: #3A1F5D; -webkit-text-stroke: .1em #FFF8E6; paint-order: stroke fill; }
+#ld.dark #ld-name { color: #FFF8E6; -webkit-text-stroke-color: #2A1547; }
+#ld-foot { position: absolute; left: 50%; bottom: 11%; width: min(440px, 76%); transform: translateX(-50%); text-align: center; }
+#ld-bar { height: 20px; border: 3px solid #3A1F5D; border-radius: 13px; background: #FFF8E6; overflow: hidden; }
+#ld-fill { height: 100%; background: #F2B632; border-radius: 9px; transform-origin: 0 50%; transform: scaleX(0); transition: transform .3s linear; }
+#ld-text { display: inline-block; margin-top: 10px; padding: 4px 14px; border-radius: 10px; background: #FBE3A1; font: 600 18px/1.35 'Noto Sans', 'Segoe UI', Roboto, Arial, sans-serif; }
+#ld-again { display: none; margin: 12px auto 0; min-height: 48px; padding: 0 28px; border: 3px solid #3A1F5D; border-radius: 12px; background: #F2B632; color: #3A1F5D; font: 700 20px 'Noto Sans', 'Segoe UI', Roboto, Arial, sans-serif; cursor: pointer; }
+#ld.bad #ld-again { display: block; }
+#ld.bad #ld-bar { display: none; }
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <script src="/plays.js" defer></script><script>/* sun only: see tools/common/sun_only.py */try{(()=>{const P=WebGL2RenderingContext.prototype,f=P.shaderSource;window.sun_only=0;P.shaderSource=function(h,t){let s=t;try{if(t.startsWith('#version')&&t.includes('MAX_FORWARD_LIGHTS')){const d=['OMNI','SPOT','AREA'].map(k=>'#define DISABLE_LIGHT_'+k+'\n').filter(x=>!t.includes(x)&&t.includes(x.slice(8,-1))).join('');const i=t.indexOf('\n')+1;if(d&&i){s=t.slice(0,i)+d+t.slice(i);window.sun_only++}}}catch(e){s=t}return f.call(this,h,s)}})()}catch(e){}</script>
 	</head>
 	<body>
-		<canvas id="canvas">
-			Your browser does not support the canvas tag.
-		</canvas>
-
-		<noscript>
-			Your browser does not support JavaScript.
-		</noscript>
-
-		<div id="status">
-			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
-			<div id="status-notice"></div>
+		<canvas id="canvas"></canvas>
+		<div id="ld">
+			<img id="ld-pic" alt="">
+			<div id="ld-name">Meet Me at the Fountain</div>
+			<div id="ld-foot">
+				<div id="ld-bar"><div id="ld-fill"></div></div>
+				<div id="ld-text" role="status"></div>
+				<button id="ld-again" type="button">Try again</button>
+			</div>
 		</div>
-
-		<script src="index-v0.17.0.js"></script>
+		<noscript>Your browser does not support JavaScript.</noscript>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index-v0.17.0","experimentalVK":false,"fileSizes":{"index-v0.17.0.pck":72246896,"index-v0.17.0.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
-const GODOT_THREADS_ENABLED = false;
-const engine = new Engine(GODOT_CONFIG);
+// The loading page (LD18). It shows the painted fountain the start screen begins with, and goes once scripts/front.gd says
+// the start screen has been drawn. Then window.ld18 fetches the second pack for front.gd.
+const LD = /*LD18_DATA*/{"words":{"en":{"lines":["Filling the fountain","Counting the squirrels","Asking the lions to behave","Charging the scooter"],"bad":"The game did not come through the line.","again":"Try again","turn":"Turn your phone sideways to play"},"es":{"lines":["Llenando la fuente","Contando las ardillas","Pidiendo calma a los leones","Cargando el patinete"],"bad":"El juego no llegó por la línea.","again":"Reintentar","turn":"Gira el teléfono para jugar"},"fr":{"lines":["On remplit la fontaine","On compte les écureuils","On calme les lions","On charge la trottinette"],"bad":"Le jeu n'est pas arrivé jusqu'ici.","again":"Réessayer","turn":"Tournez le téléphone pour jouer"},"pt":{"lines":["Enchendo a fonte","Contando os esquilos","Pedindo calma aos leões","Carregando o patinete"],"bad":"O jogo não chegou até aqui.","again":"Tentar de novo","turn":"Vire o celular para jogar"},"vi":{"lines":["Đang đổ đầy đài phun nước","Đang đếm sóc","Đang dỗ sư tử","Đang sạc xe điện"],"bad":"Trò chơi chưa tải được.","again":"Thử lại","turn":"Xoay ngang điện thoại để chơi"},"zh":{"lines":["正在给喷泉注水","正在数松鼠","正在安抚狮子","正在给滑板车充电"],"bad":"游戏没有加载成功。","again":"重试","turn":"请将手机横过来"},"ja":{"lines":["噴水に水を入れています","リスを数えています","ライオンをなだめています","スクーターを充電しています"],"bad":"ゲームを読み込めませんでした。","again":"もう一度","turn":"スマホを横にしてください"},"ko":{"lines":["분수에 물을 채우는 중","다람쥐를 세는 중","사자를 달래는 중","스쿠터를 충전하는 중"],"bad":"게임을 불러오지 못했습니다.","again":"다시 시도","turn":"휴대전화를 가로로 돌려 주세요"},"ar":{"lines":["نملأ النافورة","نعد السناجب","نهدئ الأسود","نشحن السكوتر"],"bad":"لم يتم تحميل اللعبة.","again":"حاول مرة أخرى","turn":"أدر هاتفك أفقيا للعب"},"hi":{"lines":["फव्वारा भर रहे हैं","गिलहरियाँ गिन रहे हैं","शेरों को मना रहे हैं","स्कूटर चार्ज कर रहे हैं"],"bad":"गेम लोड नहीं हो सका।","again":"फिर कोशिश करें","turn":"खेलने के लिए फ़ोन आड़ा करें"},"ne":{"lines":["फोहरा भर्दै","लोखर्के गन्दै","सिंहलाई शान्त पार्दै","स्कुटर चार्ज गर्दै"],"bad":"गेम लोड हुन सकेन।","again":"फेरि प्रयास गर्नुहोस्","turn":"खेल्न फोन तेर्सो पार्नुहोस्"}},"clock":[["7:00","16:40","17:55"],["6:40","17:10","18:20"],["7:00","18:30","19:45"],["6:15","18:45","20:10"],["5:50","19:00","20:30"],["5:45","19:15","20:45"],["5:50","19:15","20:45"],["6:10","18:50","20:20"],["6:35","18:10","19:35"],["7:00","17:30","18:50"],["6:30","16:20","17:30"],["6:45","16:15","17:30"]],"calendar":[["winter",1,11],["spring",3,1],["summer",6,1],["fall",8,15],["christmas",11,24]],"pictures":true};
+const ld18 = (() => {
+	const $ = (id) => document.getElementById(id), box = $('ld'), pic = $('ld-pic'), name = $('ld-name');
+	const has = (flag) => new URLSearchParams(location.search).has(flag);
+	const kept = (() => { try { return JSON.parse(localStorage.getItem('ld18') || '{}'); } catch (e) { return {}; } })();
+	const marks = window.ld_marks = {}, mark = (what) => { marks[what] = Math.round(performance.now()); };
+	const all = LD.words || {}, lang = [kept.lang, ...(navigator.languages || [navigator.language || 'en'])].map((l) => String(l || '').slice(0, 2)).find((l) => all[l]) || 'en';
+	const words = all[lang] || { lines: ['Loading'], bad: 'The game did not come through the line.', again: 'Try again', turn: 'Turn your phone sideways to play' };
+	const tall = () => innerHeight > innerWidth;
+	let line = 0, bad = false, gone = false;
 
-(function () {
-	const statusOverlay = document.getElementById('status');
-	const statusProgress = document.getElementById('status-progress');
-	const statusNotice = document.getElementById('status-notice');
-
-	let initializing = true;
-	let statusMode = '';
-
-	function setStatusMode(mode) {
-		if (statusMode === mode || !initializing) {
-			return;
+	// the same hour, season and view as scripts/title_art.gd
+	function look() {
+		const now = new Date(), m = now.getMonth() + 1, mins = now.getHours() * 60 + now.getMinutes();
+		let hour = 'day', season = 'summer';
+		if (has('test')) { if (has('xmas')) { hour = 'night'; season = 'christmas'; } }
+		else if (LD.clock) {
+			const at = LD.clock[m - 1].map((s) => s.split(':')[0] * 60 + +s.split(':')[1]);
+			hour = mins < at[0] || mins >= at[2] ? 'night' : mins < at[1] ? 'day' : 'evening';
+			season = LD.calendar[LD.calendar.length - 1][0];
+			for (const row of LD.calendar) if (m > row[1] || (m === row[1] && now.getDate() >= row[2])) season = row[0];
 		}
-		if (mode === 'hidden') {
-			statusOverlay.remove();
-			initializing = false;
-			return;
-		}
-		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
-		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
-		statusMode = mode;
+		return [hour, `${kept.view === 'rest' ? 'rest' : 'top'}_${hour}${season === 'christmas' ? '_xmas' : season === 'winter' ? '_snow' : ''}`];
 	}
 
-	function setStatusNotice(text) {
-		while (statusNotice.lastChild) {
-			statusNotice.removeChild(statusNotice.lastChild);
+	function lay() {
+		const w = innerWidth, h = innerHeight, one = w * 9 >= h * 16 ? h : w * 9 / 16;
+		Object.assign(pic.style, { width: `${2.4 * one}px`, height: `${1.3334 * one}px`, left: `${(w - 2.4 * one) / 2}px`, top: `${(h - 1.3334 * one) / 2}px` });
+		const n = kept.name && kept.name.w === w && kept.name.h === h ? kept.name : null, k = Math.min(w / 1280, h / 720);
+		const px = n ? n.px : Math.min(72 * k, w * 0.82 / 12.6);
+		name.style.fontSize = `${px}px`;
+		name.style.top = `${n ? n.mid - px / 2 : h * 0.3 - px / 2}px`;
+		say();
+	}
+
+	function say() {
+		$('ld-text').textContent = bad ? words.bad : tall() ? words.turn : words.lines[line % words.lines.length];
+	}
+
+	function bar(share) { $('ld-fill').style.transform = `scaleX(${Math.max(0, Math.min(1, share))})`; }
+
+	const [hour, file] = look();
+	document.documentElement.lang = lang;
+	$('ld-text').dir = lang === 'ar' ? 'rtl' : 'ltr';
+	$('ld-again').textContent = words.again;
+	box.classList.toggle('dark', hour !== 'day');
+	lay();
+	addEventListener('resize', lay);
+	const turn = setInterval(() => { line += 1; say(); }, 3200);
+	requestAnimationFrame(() => requestAnimationFrame(() => { window.ld_own = true; mark('own'); }));
+
+	function fail(err) {
+		console.error(err);
+		bad = true;
+		box.classList.add('bad');
+		say();
+	}
+	$('ld-again').onclick = () => forget().then(() => location.reload());
+
+	// What was fetched stays here for the next visit: the browser's own store throws files of this size away. The names carry the version,
+	// so an old file never comes back for a new page, and the old store goes. Where nothing may be kept, all of it is fetched as ever.
+	const STORE = 'fountain-play-';
+	let store = '', small = [];
+	const forget = async () => { try { if (store) await caches.delete(store); } catch (e) { /* nothing was kept */ } };
+	// keep: put what comes from the line into the store as well
+	async function get_file(url, where, keep) {
+		let box = null;
+		if (where) {
+			try {
+				box = await caches.open(where);
+				const had = await box.match(url);
+				if (had) return had;
+				if (!keep) box = null;
+			} catch (e) { box = null; }
 		}
-		const lines = text.split('\n');
-		lines.forEach((line) => {
-			statusNotice.appendChild(document.createTextNode(line));
-			statusNotice.appendChild(document.createElement('br'));
+		const res = await fetch(url);
+		if (box && res.ok) { try { box.put(url, res.clone()).catch(() => 0); } catch (e) { /* it is not kept */ } }
+		return res;
+	}
+
+	const me = {
+		// from now on the files of the engine come through the store
+		store(exe) {
+			if (!/-v[0-9]/.test(exe) || !window.caches) return;
+			store = STORE + exe;
+			small = [`${exe}.pck`, `${exe}.wasm`].map((n) => new URL(n, location.href).href);
+			caches.keys().then((all) => all.forEach((n) => { if (n.startsWith(STORE) && n !== store) caches.delete(n); })).catch(() => 0);
+			const plain = window.fetch.bind(window), mine = [`${exe}.pck`, `${exe}.wasm`];
+			window.fetch = (what, more) => mine.includes(what) ? get_file(new URL(what, location.href).href, store, false) : plain(what, more);
+		},
+		share: 0, bar, mark, fail,
+		// the picture lies beside the page and has the version in its name, like everything else
+		picture(exe) {
+			if (!LD.pictures) return;
+			pic.onload = () => { pic.classList.add('on'); mark('picture'); };
+			pic.src = `${exe}.${file}.webp`;
+		},
+		// the second pack
+		begin(engine, url, size) {
+			me.engine = engine; me.url = url; me.size = size;
+			if (!me.on) me.again();
+		},
+		async again() {
+			me.on = true;
+			me.share = 0;
+			for (let n = 0; n < 4; n++) {
+				try {
+					me.bytes = await fetch_all(me.url, me.size, (got) => { me.share = Math.min(0.999, got / me.size); });
+					mark('world');
+					me.share = 1;
+					return;
+				} catch (e) { await forget(); await new Promise((r) => setTimeout(r, 1000 * (n + 1))); }
+			}
+			me.share = -1;
+		},
+		put() {
+			if (!me.bytes) return false;
+			me.engine.copyToFS('world.pck', me.bytes);
+			me.bytes = null;
+			return true;
+		},
+		spoiled() { forget(); me.share = -1; },
+		// the start screen stands
+		there() {
+			if (gone) return;
+			gone = true;
+			mark('there');
+			clearInterval(turn);
+			box.classList.add('gone');
+			setTimeout(() => { box.remove(); removeEventListener('resize', lay); }, 450);
+		},
+		// what the next visit wants to know before the game runs
+		keep(what) { try { localStorage.setItem('ld18', JSON.stringify(what)); } catch (e) { /* a private window */ } },
+	};
+
+	// In a worker, so the bytes go on coming while the browser stands still for the game. Without one it works as well, only later.
+	function fetch_all(url, size, told) {
+		let w;
+		try {
+			const code = `${get_file}\nconst f = ${fetch_here}; onmessage = (e) => f(e.data[0], e.data[1], e.data[2], (at) => postMessage(at)).then((b) => { postMessage(b, [b.buffer]); return later(e.data[2], e.data[3]); }, (e) => postMessage(String(e)));\nconst later = ${later};`;
+			w = new Worker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })));
+		} catch (e) { return fetch_here(new URL(url, location.href).href, size, store, told); }
+		return new Promise((yes, no) => {
+			let heard = false;
+			const end = (then, what) => { if (then === no) w.terminate(); then(what); };
+			w.onmessage = (e) => {
+				heard = true;
+				if (typeof e.data === 'number') told(e.data);
+				else if (typeof e.data === 'string') end(no, new Error(e.data));
+				else end(yes, e.data);
+			};
+			w.onerror = () => { if (heard) end(no, new Error('the worker')); else { w.terminate(); fetch_here(new URL(url, location.href).href, size, store, told).then(yes, no); } };
+			w.postMessage([new URL(url, location.href).href, size, store, small]);
 		});
 	}
 
-	function displayFailureNotice(err) {
-		console.error(err);
-		if (err instanceof Error) {
-			setStatusNotice(err.message);
-		} else if (typeof err === 'string') {
-			setStatusNotice(err);
-		} else {
-			setStatusNotice('An unknown error occurred.');
-		}
-		setStatusMode('notice');
-		initializing = false;
+	// The two files of the start go into the store when all is there, out of the browser's own store. While they come, it would hold up the game.
+	async function later(where, files) {
+		if (!where) return;
+		try {
+			await new Promise((r) => setTimeout(r, 15000));
+			const box = await caches.open(where);
+			for (const f of files) if (!await box.match(f)) await box.add(f);
+		} catch (e) { /* they are not kept */ }
+		if (typeof WorkerGlobalScope !== 'undefined') close();
 	}
 
-	const missing = Engine.getMissingFeatures({
-		threads: GODOT_THREADS_ENABLED,
-	});
-
-	if (missing.length !== 0) {
-		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
-			let serviceWorkerRegistrationPromise;
-			try {
-				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
-			} catch (err) {
-				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
-			}
-			// There's a chance that installing the service worker would fix the issue
-			Promise.race([
-				serviceWorkerRegistrationPromise.then((registration) => {
-					if (registration != null) {
-						return Promise.reject(new Error('Service worker already exists.'));
-					}
-					return registration;
-				}).then(() => engine.installServiceWorker()),
-				// For some reason, `getRegistration()` can stall
-				new Promise((resolve) => {
-					setTimeout(() => resolve(), 2000);
-				}),
-			]).then(() => {
-				// Reload if there was no error.
-				window.location.reload();
-			}).catch((err) => {
-				console.error('Error while registering service worker:', err);
-			});
-		} else {
-			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
+	async function fetch_here(url, size, where, told) {
+		let last = 0;
+		const res = await get_file(url, where, true);
+		if (!res.ok) throw new Error(`${url} ${res.status}`);
+		const out = new Uint8Array(size), reader = res.body.getReader();
+		let at = 0;
+		for (;;) {
+			const { done, value } = await reader.read();
+			if (done) break;
+			out.set(value, at);
+			at += value.length;
+			if (at - last > 500000) { last = at; told(at); }
 		}
-	} else {
-		setStatusMode('progress');
-		engine.startGame({
-			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
-					statusProgress.value = current;
-					statusProgress.max = total;
-				} else {
-					statusProgress.removeAttribute('value');
-					statusProgress.removeAttribute('max');
-				}
-			},
-		}).then(() => {
-			setStatusMode('hidden');
-		}, displayFailureNotice);
+		if (at !== size) throw new Error(`${url} ${at} of ${size}`);
+		return out;
 	}
-}());
+	return me;
+})();
+window.ld18 = ld18;
+		</script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index-v0.17.1","experimentalVK":false,"fileSizes":{"index-v0.17.1.pck":7245448,"index-v0.17.1.wasm":39514754,"index-v0.17.1.world.pck":57504468},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+ld18.picture(GODOT_CONFIG.executable);
+ld18.store(GODOT_CONFIG.executable);
+		</script>
+		<script src="index-v0.17.1.js"></script>
+		<script>
+(() => {
+	if (typeof Engine === 'undefined') { ld18.fail(new Error('the engine did not load')); return; }
+	const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
+	if (missing.length) { ld18.fail(new Error(missing.join('\n'))); return; }
+	const engine = new Engine(GODOT_CONFIG), exe = GODOT_CONFIG.executable, sizes = GODOT_CONFIG.fileSizes, world = `${exe}.world.pck`;
+	const need = (sizes[`${exe}.pck`] || 0) + (sizes[`${exe}.wasm`] || 0);
+	let all = false;
+	const rest = () => { if (sizes[world]) ld18.begin(engine, world, sizes[world]); else ld18.share = 1; };
+	engine.startGame({
+		onProgress(now) {
+			ld18.bar(0.85 * now / need);
+			if (all || now < need) return;
+			all = true;
+			ld18.mark('bytes');
+			// the browser reads the game now and stands still for it. The bar goes on by itself
+			document.getElementById('ld-fill').style.transition = 'transform 5s cubic-bezier(.1,.6,.3,1)';
+			requestAnimationFrame(() => ld18.bar(0.98));
+			rest();
+		},
+	}).then(() => { ld18.mark('started'); rest(); }, ld18.fail);
+})();
 		</script>
 	</body>
 </html>
