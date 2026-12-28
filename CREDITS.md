@@ -37,9 +37,14 @@ The painted shop signs downtown (`art/downtown/shop_signs.png`) use these too. O
 - SIL Open Font License 1.1 (https://openfontlicense.org): Righteous and Marcellus by Astigmatic, Coustard by The Coustard Project Authors (Vernon Adams), Graduate by Eduardo Tunni, Lilita One by Juan Montoreano, Lora by The Lora Project Authors (Cyreal), Sniglet by Haley Fiege with Brenda Gallo and Pablo Impallari, Fraunces by The Fraunces Project Authors, Space Mono by The Space Mono Project Authors, Cinzel Decorative by Natanael Gama, Rammetto One by The Rammetto Project Authors.
 - Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0): Chewy by Font Diner, Inc DBA Sideshow.
 
+## People
+
+- 47 people drawn for this game with Google's Gemini image model and turned into 3D shapes with Meshy (https://www.meshy.ai), under the owner's own plan. Then given one skeleton, one body and our flat colors in Blender with our own scripts in `tools/people/`. No real person is a model for any of them.
+
 ## Moves
 
-- Universal Animation Library (Standard) by Quaternius. CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). https://quaternius.com. Eighteen clips, brought onto our own bodies by `tools/bake_moves.py` into `data/moves.pack`.
+- Universal Animation Library (Standard) by Quaternius. CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). https://quaternius.com. Walking, jogging, running and more, brought onto our own body.
+- About 90 more moves such as waves, cheers, talking, sitting and dancing come from the motion library of Meshy (https://www.meshy.ai), under the owner's own plan.
 
 ## Languages
 

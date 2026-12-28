@@ -32,6 +32,9 @@ def main() -> None:
     out.sort(key=lambda s: s[3])
     body = ",\n".join("\t\t" + json.dumps(s) for s in out)
     text = '{\n\t"v": 1,\n\t"note": "Hipparcos number, right ascension and declination in degrees (J2000), magnitude, tone. Made by tools/map/stars.py from d3-celestial.",\n\t"stars": [\n' + body + "\n\t]\n}\n"
+    old = (ROOT / "data/stars.json").read_text(encoding="utf8")   # ss: the block of the show is written by hand and stays
+    if '\t"show": {' in old:   # ss
+        text = text.replace('\t"stars": [\n', old[old.index('\t"show": {'):old.index('\t"stars": [\n')] + '\t"stars": [\n', 1)   # ss
     (ROOT / "data/stars.json").write_text(text, encoding="utf8", newline="\n")
     print(len(out), "stars")
 
