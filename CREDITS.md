@@ -64,6 +64,7 @@ The painted shop signs downtown (`art/downtown/shop_signs.png`) use these too. O
 - First Friday: the people, the stalls, the poster and the six chalk drawings (`tools/make_chalk.py`), our own shapes. The slow tune of the three musicians and the sounds of the chalk (`tools/make_friday_tune.py`) are our own, played in code. No real artist, shop or sponsor is in it.
 - The tunes somebody practices in the Music Building (`tools/make_practice.py`), the sounds of the baseball field (`tools/make_field_sounds.py`) and the crickets of the night (`tools/make_night_sounds.py`). Our own, made in code.
 - The fireworks at night, their paw and the two boxes: our own shapes. The whistle, the thumps and the crackle (`tools/make_firework_sounds.py`) are our own, made in code.
+- The new rooms of 0.19.0: the three tunes and the squeaks of the silent disco (`tools/make_disco_sounds.py`), the sounds of Norton (`tools/make_n19_sounds.py`), of the library, of the ice cream shop, of the student radio (`tools/make_radio_sounds.py`) and the line dance of international night (`tools/make_w19_sounds.py`). Our own, made in code.
 
 ## Tools
 
