@@ -15,7 +15,7 @@ Unofficial fan project, not tied to any school.
 - Start screen: "Semi-Funk" by Kevin MacLeod (incompetech.com, https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100083).
   Licensed Creative Commons Attribution 4.0 International. https://creativecommons.org/licenses/by/4.0/
   Changes: converted from MP3 to Ogg Vorbis, silence trimmed from both ends for looping, a short fade at the end, volume set, credit added to the Ogg comments.
-- Riding: "Feelin Good" by Kevin MacLeod (incompetech.com, https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100475).
+- Riding: "Long Stroll" by Kevin MacLeod (incompetech.com, https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100174).
   Licensed Creative Commons Attribution 4.0 International. https://creativecommons.org/licenses/by/4.0/
   Changes: converted from MP3 to Ogg Vorbis, silence trimmed from both ends for looping, a short fade at the end, volume set, credit added to the Ogg comments.
 
