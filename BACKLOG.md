@@ -1,6 +1,7 @@
 # Meet Me at the Fountain: backlog
 
 ## Out now
+- 0.21.2 The second big check: played from the first start to graduation and repaired. In a browser the game keeps its saves in a place of its own, so another game can no longer delete them, and the newer of two tabs plays. The start screen no longer freezes on an arrow key, and parked cars and tight corners let you go. Games on the TVs and on your phone open the game itself and bring you back to where you stood. After your first day the story shows the way to the fountain when a pencil or your graduation waits. A new page, Contact and privacy, and complete Credits with all licences. Many pages, rooms and views repaired
 - 0.21.1 Clear and quick: more campus on your screen. The objective, races and runs are one line at the top, phone and Menu are two small signs, and every box shrinks or goes away until you need it. A setting called Screen has Show all, Tidy and Clean. The browser keeps the game after the first visit, the app is about 5 MB smaller, the long pages open faster and pages rest to spare your battery. Shutters in one color, no more lost notes and many cut words repaired
 - 0.21.0 Big air: eight large purple ramps with a flag you see from far away, six kickers and two long tables. You fly 40 to 65 feet on every ride and in the wheelchair, and a small plate tells you how far. Six rails and five curbs with a gold edge to slide along, with your longest slide in the Records. Twenty speed strips: gold arrows on the ground that make you a third faster for a moment, on foot too. Two rows of twelve cones to weave through. Quick visit on the start screen in place of Quick quest: walk straight into one of 45 buildings, dorm rooms and apartments
 - 0.20.9 Dorm life: walk through thirteen dorm rooms and ten apartments, laid out like the floor plans. Rooms in Rice, Rivers, Mattielou, Olive and Lafayette, suites for four in Hawthorne, Covington and both Appleby halls, and apartments in Twin Oaks, Lion's Gate, Grandview, Cypress Flats, Nobles Crossing and Gilbert Court. Make any of them your home: your wall, your TV, your Locker and your shelf come along, and the Map has a Go home row. The shuttle takes you to the far apartments and waits. Roommates are home at some hours
@@ -40,7 +41,28 @@
 ## Next, in order
 Smaller releases from here on, so each one comes sooner.
 
-1. 0.21.2 The second big check: a release only for testing and repairs, from the first start to graduation. Every page on phones, foldables, tablets and computers. Every place to go in and out, on foot, on a ride and in the wheelchair. Everything new since the first big check, old saves, a long ride without a break and all eleven languages
+1. 0.21.3 Quicker still: a second release only for speed. First of all a shorter wait before you stand on campus, on the first visit and on every one after it. Then smoother first minutes in a browser, less memory on small phones and another look at the busiest places
+2. 0.21.4 The third check: a release only for testing and repairs, after the speed work and once more from the first start to graduation. Every page in all eleven languages
+3. 0.22.0 Every day something
+   - Something else at the fountain every day: nine umbrellas, a band with one song, free pancakes, chess with a squirrel
+   - More campus quests: the only printer that works, papers in the wind, the lion head that is not where it should be, posters for the concert and a singer in the wrong building ten minutes before the curtain
+   - A big ball in the lion yard, as tall as a cub and scratched all over. Leo and Una push it, lean on it and hug it
+   - Lawn games to walk up to: bean bags at a board with a hole, a bow with soft arrows and a pull up bar in the brick arch
+   - A choice in Settings for large foldables: a smoother picture that is a little softer
+   - The gold button at a thing gets smaller once you have used the same kind of thing three times
+4. 0.22.1 Good company
+   - A roommate who arrives in the same minute as you, with other opinions, another major and a talent for covering your half of the room in sticky notes
+   - Older students who show off what you cannot have yet and tell you how they got it
+   - A class for your major: one short thing to do for each college, such as paint a wall, play eight notes, find a rock or listen to a heartbeat
+   - The new lab in the library: draw a sticker, a poster or a little figure and print it. Then put it on your ride, your wall or a notice board
+   - Six campus dogs in the library in finals week, and a line out of the door
+5. 0.22.2 On stage
+   - The welcome show on the stage of Norton Auditorium: student guides who dance, a big screen and colored light
+   - The foam party: ride in as yourself and come out as a cloud
+   - A game night: one small arcade machine with a squirrel game in it, a campus team and a final on the big screen
+   - Lost blues records that add songs to the ride radio
+   - More things to find, in the stadium and round the outer halls
+6. 0.22.3 The fourth check: a release only for testing and repairs, for everything new since the third one and once more from the first start to graduation
 
 ## On hold for now
 1. The year at UNA: eight campus traditions, each on its own day of the school year, with a page of stamps in the Journal. Founders' Day with a walk back to 1830, the lighting of the fountain in spring, the Lucky Dip in August, the scholarship competition with a talent of your own on the big stage, a day with a paint roller for the paw prints between downtown and campus, the granite rock the team touches before a home game, the spring concert and the singing show in February
@@ -53,40 +75,22 @@ Smaller releases from here on, so each one comes sooner.
 8. Game on: things to play outside. Purple and Gold: capture the flag across the whole campus, with twenty classmates and two lion banners. Trash can golf: nine holes with a flying disc, from the library to the stadium, against your own best round. Pickup games on the real courts: walk up to a few students and join them for basketball or volleyball. A circle on the lawn where a flying disc or a footbag goes round and nobody counts out loud. The bell tower on the hour: somebody needs a coffee, a note or their sheet music on the far side of the lawn before the bells ring
 9. Taken out of the plan on December 28: pushing a bin to the door for somebody, a December concert in Norton Auditorium, a whiteboard on your door, the laundry room, odd vending machines, the puzzle that is never finished, a campus cat with a class schedule, the hunt for a signal on registration morning, the primal scream before finals, the old stadium, a ramp park with a chalk line, driving the shuttle for one round and a ride down to the river
 
-## Ideas to choose from
+## Long term
+Nice ideas without a release yet.
 
-### Something new every day
-1. Something else at the fountain every day: nine umbrellas, a band with one song, free pancakes, chess with a squirrel
-
-### Play with everybody
-2. The foam party: ride in as yourself and come out as a cloud
-3. A game night: one small arcade machine with a squirrel game in it, a campus team and a final on the big screen
-4. Hide and seek in the library after closing time
-
-### Your own student
-5. The yearbook: one page at the end of each year. You pick the picture, and everybody you met signs it in their own way
-6. A letter to yourself: write it on the first day, seal it and open it at graduation
-7. A class for your major: one short thing to do for each college, such as paint a wall, play eight notes, find a rock or listen to a heartbeat
-8. Paint your cap before graduation, and see it from above when everybody throws them
-9. A roommate who arrives in the same minute as you, with other opinions, another major and a talent for covering your half of the room in sticky notes
-10. Older students who show off what you cannot have yet and tell you how they got it
-
-### Campus life
-11. The new lab in the library: draw a sticker, a poster or a little figure and print it. Then put it on your ride, your wall or a notice board
-12. Six campus dogs in the library in finals week, and a line out of the door
-13. The elevator in the tallest dorm stops between two floors, with you, your professor and a pizza
-14. The appeals court for parking tickets, with a student judge who takes it very seriously
-15. The spring concert: carry a cable, find the lost drum and watch the show from the side of the stage
-16. Alumni weekend: come back years later with gray in your hair and help a lost freshman find the fountain
-17. More campus quests: the only printer that works, papers in the wind, the lion head that is not where it should be, posters for the concert and a singer in the wrong building ten minutes before the curtain
-
-### More of what is there
-18. Lost blues records that add songs to the ride radio
-19. Film festival weekend with more odd cars to spot
-20. More songs for the singing contest
-21. More things to find, in the stadium and round the outer halls
-22. Race the ghost of a friend, sent as a small file
-23. Long term: ride together, a room by code for up to eight friends, in the browser and on Android at the same time
+1. Hide and seek in the library after closing time
+2. The yearbook: one page at the end of each year. You pick the picture, and everybody you met signs it in their own way
+3. A letter to yourself: write it on the first day, seal it and open it at graduation
+4. Paint your cap before graduation, and see it from above when everybody throws them
+5. The elevator in the tallest dorm stops between two floors, with you, your professor and a pizza
+6. The appeals court for parking tickets, with a student judge who takes it very seriously
+7. The spring concert: carry a cable, find the lost drum and watch the show from the side of the stage
+8. Alumni weekend: come back years later with gray in your hair and help a lost freshman find the fountain
+9. Film festival weekend with more odd cars to spot
+10. More songs for the singing contest
+11. Race the ghost of a friend, sent as a small file
+12. Ride together, a room by code for up to eight friends, in the browser and on Android at the same time
+13. The step show: before a game the whole band stands on the front steps of a hall, row behind row, horns up and drums in front
 
 ## Not planned
 - Feeding or petting the lions
