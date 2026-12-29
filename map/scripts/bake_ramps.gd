@@ -36,6 +36,14 @@ const DOOR := 9.0                    ## meters round the view of a hall, a base 
 
 
 func _work() -> void:
+	_gather_near()   # a21: it was all in here
+	_ten()
+
+
+# a21 {
+## What a ramp keeps away from. tools/map/bake_air.gd asks for it too.
+func _gather_near() -> void:
+# a21 }
 	for r: Dictionary in _stops:
 		_keep.append(Vector3(r.x, r.z, 7.0))
 	for f: Dictionary in _p.finds.rows:
@@ -63,6 +71,9 @@ func _work() -> void:
 		_keep.append(Vector3(l.x, l.z, DOOR))
 	for r: Dictionary in _json("res://data/runs.json").runs:
 		_along(r)
+
+
+func _ten() -> void:   # a21
 	var out: Array = []
 	for want: Array in WANT:
 		if out.size() >= MOST:
@@ -74,6 +85,7 @@ func _work() -> void:
 			out.append(got)
 	if OS.get_cmdline_user_args().has("dry"):
 		return
+	out.append_array(_json(RAMPS).ramps.filter(func(r: Dictionary) -> bool: return r.has("size")))   # a21: the large ones of bake_air.gd stay
 	var text: PackedStringArray = []
 	for r: Dictionary in out:
 		text.append("\t\t" + JSON.stringify(r))
