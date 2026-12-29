@@ -337,7 +337,7 @@ SIGHTS = [
 
 
 WEST_SIGHTS = [
-    ("new_stadium", "The new stadium", -490, -221, 95),
+    ("new_stadium", "Bank Dependent Stadium", -490, -221, 95),
     ("flowers_hall", "Flowers Hall", -440, -72, 24),
     ("greek_row", "Greek Row", -497, 234, 20),
 ]

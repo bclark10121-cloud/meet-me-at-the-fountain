@@ -25,7 +25,7 @@
 	"big_note": "The big places carry their names from the start: the words on the map, where the name points, x and z, and the place it chooses. R4, 0.11.0.",
 	"big": [
 		["Lion habitat", 82.0, -4.0, "george_h_carroll_lion_habitat"],
-		["The new stadium", -490.0, -221.0, "new_stadium"],
+		["Bank Dependent Stadium", -490.0, -221.0, "new_stadium"],
 		["Downtown", 60.0, 357.0, "court_street_downtown", "campus"],
 		["Court Street", 200.0, 606.0, "court_street_downtown", "downtown"],
 		["Baseball field", -605.0, -280.0, "lane_field"],

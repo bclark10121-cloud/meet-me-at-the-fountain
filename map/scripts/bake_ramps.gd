@@ -12,7 +12,7 @@ const FREE := 0.55
 ## id, name, x, z, how far from there it may stand, how high, "roof" or "" or "lot"
 const WANT := [
 	["deck_roof", "The parking deck roof", -182.0, -212.0, 34.0, 0.85, "roof0"],
-	["stadium_lot", "Beside the new stadium", -375.0, -190.0, 45.0, 1.0, "lot"],
+	["stadium_lot", "Beside Bank Dependent Stadium", -375.0, -190.0, 45.0, 1.0, "lot"],
 	["harrison_lawn", "The top of the Harrison lawn", -225.0, -95.0, 45.0, 0.8, ""],
 	["amphitheater", "The rim of the amphitheater", -40.0, -70.0, 34.0, 0.7, ""],
 	["wilson_park", "Wilson Park", 300.0, 480.0, 60.0, 0.7, ""],
