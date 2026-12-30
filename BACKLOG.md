@@ -1,6 +1,7 @@
 # Meet Me at the Fountain: backlog
 
 ## Out now
+- 0.21.3 Quicker still: you stand on campus sooner in a browser. On an Android handheld in Chrome a first visit went from 22 to 17 seconds and every later one from 15 to 11. The Android app shows its start screen about three seconds sooner, and it no longer stays black when you leave it in its first two seconds. It also needs a little less memory
 - 0.21.2 The second big check: played from the first start to graduation and repaired. In a browser the game keeps its saves in a place of its own, so another game can no longer delete them, and the newer of two tabs plays. The start screen no longer freezes on an arrow key, and parked cars and tight corners let you go. Games on the TVs and on your phone open the game itself and bring you back to where you stood. After your first day the story shows the way to the fountain when a pencil or your graduation waits. A new page, Contact and privacy, and complete Credits with all licences. Many pages, rooms and views repaired
 - 0.21.1 Clear and quick: more campus on your screen. The objective, races and runs are one line at the top, phone and Menu are two small signs, and every box shrinks or goes away until you need it. A setting called Screen has Show all, Tidy and Clean. The browser keeps the game after the first visit, the app is about 5 MB smaller, the long pages open faster and pages rest to spare your battery. Shutters in one color, no more lost notes and many cut words repaired
 - 0.21.0 Big air: eight large purple ramps with a flag you see from far away, six kickers and two long tables. You fly 40 to 65 feet on every ride and in the wheelchair, and a small plate tells you how far. Six rails and five curbs with a gold edge to slide along, with your longest slide in the Records. Twenty speed strips: gold arrows on the ground that make you a third faster for a moment, on foot too. Two rows of twelve cones to weave through. Quick visit on the start screen in place of Quick quest: walk straight into one of 45 buildings, dorm rooms and apartments
@@ -41,28 +42,27 @@
 ## Next, in order
 Smaller releases from here on, so each one comes sooner.
 
-1. 0.21.3 Quicker still: a second release only for speed. First of all a shorter wait before you stand on campus, on the first visit and on every one after it. Then smoother first minutes in a browser, less memory on small phones and another look at the busiest places
-2. 0.21.4 The third check: a release only for testing and repairs, after the speed work and once more from the first start to graduation. Every page in all eleven languages
-3. 0.22.0 Every day something
+1. 0.21.4 The third check: a release only for testing and repairs, after the speed work and once more from the first start to graduation. Every page in all eleven languages
+2. 0.22.0 Every day something
    - Something else at the fountain every day: nine umbrellas, a band with one song, free pancakes, chess with a squirrel
    - More campus quests: the only printer that works, papers in the wind, the lion head that is not where it should be, posters for the concert and a singer in the wrong building ten minutes before the curtain
    - A big ball in the lion yard, as tall as a cub and scratched all over. Leo and Una push it, lean on it and hug it
    - Lawn games to walk up to: bean bags at a board with a hole, a bow with soft arrows and a pull up bar in the brick arch
    - A choice in Settings for large foldables: a smoother picture that is a little softer
    - The gold button at a thing gets smaller once you have used the same kind of thing three times
-4. 0.22.1 Good company
+3. 0.22.1 Good company
    - A roommate who arrives in the same minute as you, with other opinions, another major and a talent for covering your half of the room in sticky notes
    - Older students who show off what you cannot have yet and tell you how they got it
    - A class for your major: one short thing to do for each college, such as paint a wall, play eight notes, find a rock or listen to a heartbeat
    - The new lab in the library: draw a sticker, a poster or a little figure and print it. Then put it on your ride, your wall or a notice board
    - Six campus dogs in the library in finals week, and a line out of the door
-5. 0.22.2 On stage
+4. 0.22.2 On stage
    - The welcome show on the stage of Norton Auditorium: student guides who dance, a big screen and colored light
    - The foam party: ride in as yourself and come out as a cloud
    - A game night: one small arcade machine with a squirrel game in it, a campus team and a final on the big screen
    - Lost blues records that add songs to the ride radio
    - More things to find, in the stadium and round the outer halls
-6. 0.22.3 The fourth check: a release only for testing and repairs, for everything new since the third one and once more from the first start to graduation
+5. 0.22.3 The fourth check: a release only for testing and repairs, for everything new since the third one and once more from the first start to graduation
 
 ## On hold for now
 1. The year at UNA: eight campus traditions, each on its own day of the school year, with a page of stamps in the Journal. Founders' Day with a walk back to 1830, the lighting of the fountain in spring, the Lucky Dip in August, the scholarship competition with a talent of your own on the big stage, a day with a paint roller for the paw prints between downtown and campus, the granite rock the team touches before a home game, the spring concert and the singing show in February
