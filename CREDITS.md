@@ -55,7 +55,7 @@ The painted shop signs downtown (`art/downtown/shop_signs.png`) use these too. O
 - Sound effects made in code with the `make_*.py` scripts in `tools/`. That covers the bells, the rides, the squirrels, the lions, the eagle, the food stops, the Mane Market, the people, the parking deck, the wind of the seasons, the stadium crowd and the errands.
 - The march of the band (`tools/make_band.py`), the three songs of the singing contest and the five house bells (`tools/make_sing.py`). Our own tunes, written and played in code. No recording and no known tune was used.
 - The Greek Row houses, their names, letters and crests, the band, its uniforms and the crowd pictures. All made up for this game. They stand for no real chapter.
-- Downtown: the shops with their names and signs, the murals, the banners and the paw prints, drawn in code. The shop names are made up, all but one: Karen's Corner keeps its real name. Its lettering and its dragonfly are our own.
+- Downtown: the shops with their names and signs, the murals, the banners and the paw prints, drawn in code. The shop names are made up.
 - The Renaissance fair and its joust. The dance (`tools/make_fair.py`) and the notes of the paws (`tools/make_paw_sounds.py`) are our own, played in code.
 - The man with the sign, his 24 signs (`tools/make_sign_man.py`) and his two sounds (`tools/make_sign_man_sounds.py`), made in code. The letters of the signs come from Lilita One and Chewy, see Font.
 - The start screen drawn in code.

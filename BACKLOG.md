@@ -1,6 +1,7 @@
 # Meet Me at the Fountain: backlog
 
 ## Out now
+- 0.21.4 A new shop name: the clothes shop on Court Street is called Karen Corner's now, on its sign and in all eleven languages. Every shop name downtown is made up
 - 0.21.3 Quicker still: you stand on campus sooner in a browser. On an Android handheld in Chrome a first visit went from 22 to 17 seconds and every later one from 15 to 11. The Android app shows its start screen about three seconds sooner, and it no longer stays black when you leave it in its first two seconds. It also needs a little less memory
 - 0.21.2 The second big check: played from the first start to graduation and repaired. In a browser the game keeps its saves in a place of its own, so another game can no longer delete them, and the newer of two tabs plays. The start screen no longer freezes on an arrow key, and parked cars and tight corners let you go. Games on the TVs and on your phone open the game itself and bring you back to where you stood. After your first day the story shows the way to the fountain when a pencil or your graduation waits. A new page, Contact and privacy, and complete Credits with all licences. Many pages, rooms and views repaired
 - 0.21.1 Clear and quick: more campus on your screen. The objective, races and runs are one line at the top, phone and Menu are two small signs, and every box shrinks or goes away until you need it. A setting called Screen has Show all, Tidy and Clean. The browser keeps the game after the first visit, the app is about 5 MB smaller, the long pages open faster and pages rest to spare your battery. Shutters in one color, no more lost notes and many cut words repaired
@@ -42,7 +43,7 @@
 ## Next, in order
 Smaller releases from here on, so each one comes sooner.
 
-1. 0.21.4 The third check: a release only for testing and repairs, after the speed work and once more from the first start to graduation. Every page in all eleven languages
+1. 0.21.5 The third check: a release only for testing and repairs, after the speed work and once more from the first start to graduation. Every page in all eleven languages
 2. 0.22.0 Every day something
    - Something else at the fountain every day: nine umbrellas, a band with one song, free pancakes, chess with a squirrel
    - More campus quests: the only printer that works, papers in the wind, the lion head that is not where it should be, posters for the concert and a singer in the wrong building ten minutes before the curtain
